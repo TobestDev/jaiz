@@ -1,1355 +1,813 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Jaiz Bank Plc – Share Subscription</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #012446; --navy-2: #053b72; --blue: #0157ad;
-      --gold: #f5b400; --gold-2: #ffd04d; --bg: #f4f7fb;
-      --ink: #0f1b2d; --soft: #5b6b80; --line: #dbe3ee;
-      --err: #c62f2f; --ok: #0d7a47;
-      --radius: 14px; --shadow: 0 10px 40px rgba(1, 36, 70, .12);
-      --font-body: 'DM Sans', system-ui, sans-serif;
-      --font-head: 'Sora', 'DM Sans', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.5; }
-    h1, h2, h3, .u-sora { font-family: var(--font-head); margin: 0; }
-    img { max-width: 100%; display: block; }
-    .is-hidden { display: none !important; }
-    .u-wrap { max-width: 1160px; margin: auto; padding: 0 20px; }
-    .u-req { color: var(--err); }
-    .c-btn { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 13px 26px; font: 700 15px var(--font-body); cursor: pointer; text-decoration: none; transition: transform .2s; }
-    .c-btn:hover { transform: translateY(-2px); }
-    .c-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
-    .c-btn--gold { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: var(--navy); box-shadow: 0 8px 22px rgba(245,180,0,.35); }
-    .c-btn--navy { background: var(--navy); color: #fff; }
-    .c-btn--outline { background: #fff; color: var(--navy); border: 2px solid var(--navy); }
-    .c-btn--sm { padding: 9px 20px; }
-    .c-header { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 1px 0 var(--line); }
-    .c-header .u-wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .c-header__logo img { height: 42px; }
-    .c-nav { display: flex; gap: 26px; }
-    .c-nav__link { font-weight: 700; font-size: 14px; padding: 6px 0; border-bottom: 3px solid transparent; cursor: pointer; text-decoration: none; color: inherit; }
-    .c-nav__link:hover, .c-nav__link.is-active { border-color: var(--gold); }
-    .c-hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(1000px 500px at 85% 20%, #0b5fb3 0, transparent 60%), linear-gradient(135deg, var(--navy), var(--navy-2)); }
-    .c-hero::after { content: ""; position: absolute; right: -120px; top: -160px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(245,180,0,.28), transparent 65%); }
-    .c-hero__grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; padding: 56px 20px 70px; align-items: center; }
-    .c-hero__tag { display: inline-block; padding: 8px 18px; border-radius: 999px; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-    .c-hero__title { font-size: clamp(34px, 5vw, 58px); line-height: 1.08; margin: 20px 0 14px; font-weight: 800; }
-    .c-hero__title span { color: var(--gold); }
-    .c-hero__sub { font-size: 19px; opacity: .9; max-width: 520px; }
-    .c-hero__stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
-    .c-stat { border: 1px solid rgba(255,255,255,.3); border-radius: 14px; background: rgba(255,255,255,.08); backdrop-filter: blur(6px); padding: 14px 18px; min-width: 130px; text-align: center; }
-    .c-stat b { display: block; font: 800 21px var(--font-head); }
-    .c-stat small { font-size: 12px; opacity: .85; }
-    .c-hero__actions { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
-    .c-hero__actions .c-link { font-weight: 700; color: #fff; text-decoration: none; }
-    .c-card { background: #fff; border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
-    .c-card h2 { font-size: 24px; margin-bottom: 10px; color: var(--navy); }
-    .c-card p { color: var(--soft); }
-    .c-trust { background: #fff; border-bottom: 1px solid var(--line); }
-    .c-trust .u-wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 22px 20px; }
-    .c-trust__item { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 14px; }
-    .c-trust__icon { width: 42px; height: 42px; border-radius: 12px; background: #eaf2fc; display: grid; place-items: center; }
-    .c-trust__icon svg { width: 22px; height: 22px; color: var(--navy); }
-    .c-grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; padding: 44px 20px; }
-    .c-how { display: grid; grid-template-columns: 1fr 3fr; gap: 24px; align-items: center; background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border-radius: 22px; padding: 32px; margin: 0 auto 50px; }
-    .c-how__steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .c-how__num { width: 38px; height: 38px; border-radius: 50%; background: var(--gold); color: var(--navy); display: grid; place-items: center; font-weight: 800; margin-bottom: 8px; }
-    .c-faq { border: 1px solid var(--line); border-radius: 12px; margin-top: 10px; overflow: hidden; }
-    .c-faq__q { all: unset; box-sizing: border-box; width: 100%; padding: 15px 18px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; }
-    .c-faq__a { max-height: 0; overflow: hidden; transition: .3s; padding: 0 18px; color: var(--soft); font-size: 14px; }
-    .c-faq.is-open .c-faq__a { max-height: 200px; padding-bottom: 14px; }
-    .c-faq.is-open .c-faq__q span { transform: rotate(45deg); }
-    .u-page { padding: 34px 20px 60px; max-width: 900px; margin: auto; }
-    .c-stepper { display: flex; align-items: center; margin-bottom: 24px; }
-    .c-stepper__step { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--soft); }
-    .c-stepper__step b { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; }
-    .c-stepper__step.is-active, .c-stepper__step.is-done { color: var(--navy); }
-    .c-stepper__step.is-active b { background: var(--gold); border-color: var(--gold); }
-    .c-stepper__step.is-done b { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .c-stepper__line { flex: 1; height: 3px; background: var(--line); margin: 0 10px; border-radius: 3px; }
-    .c-section { margin-top: 26px; padding-top: 24px; border-top: 1px dashed var(--line); animation: fade-up .35s; }
-    @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } }
-    .c-section__title { font: 700 17px var(--font-head); color: var(--navy); margin-bottom: 14px; display: flex; gap: 10px; align-items: center; }
-    .c-section__title::before { content: ""; width: 6px; height: 22px; background: var(--gold); border-radius: 3px; }
-    .c-grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .c-grid-2col .is-span-2 { grid-column: span 2; }
-    .c-label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; }
-    .c-input, .c-select { width: 100%; padding: 13px 14px; border: 1.5px solid var(--line); border-radius: 10px; font: 500 15px var(--font-body); background: #fff; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
-    .c-input:focus, .c-select:focus { outline: 0; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(1,87,173,.12); }
-    .c-input[readonly] { background: #eef3f9; color: var(--soft); }
-    .c-input.is-invalid { border-color: var(--err); }
-    .c-field-error { color: var(--err); font-size: 12px; margin-top: 4px; }
-    .c-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; }
-    .c-option { border: 2px solid var(--line); border-radius: 12px; padding: 16px; cursor: pointer; display: flex; gap: 12px; align-items: center; background: #fff; transition: border-color .2s; }
-    .c-option:hover { border-color: var(--blue); }
-    .c-option.is-selected { border-color: var(--navy); background: #eef5fd; box-shadow: inset 0 0 0 1px var(--navy); }
-    .c-verify { background: #f3f8ff; border: 1.5px solid #bcd6f3; border-radius: 12px; padding: 18px; }
-    .c-verify__row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 12px; margin-top: 10px; }
-    .c-msg { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 14px; font-weight: 500; }
-    .c-msg--ok { background: #e6f6ee; color: #0b5e37; }
-    .c-msg--error { background: #fdecec; color: var(--err); }
-    .c-msg--info { background: #fff7dd; color: #7a5a00; }
-    .c-calc { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border-radius: 14px; padding: 22px; margin-top: 14px; text-align: center; }
-    .c-calc__total { font: 800 34px var(--font-head); color: var(--gold-2); display: block; }
-    .c-calc__row { display: flex; justify-content: space-between; max-width: 320px; margin: 0 auto 8px; font-size: 14px; }
-    .c-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
-    .c-check { display: flex; gap: 12px; padding: 14px; border: 1.5px solid var(--line); border-radius: 12px; cursor: pointer; margin-top: 10px; font-size: 14px; }
-    .c-check__box { flex: none; width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 6px; display: grid; place-items: center; color: #fff; font-size: 13px; }
-    .c-check.is-on { border-color: var(--navy); background: #eef5fd; }
-    .c-check.is-on .c-check__box { background: var(--navy); border-color: var(--navy); }
-    .c-review { width: 100%; border-collapse: collapse; }
-    .c-review td { padding: 11px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
-    .c-review td:first-child { font-weight: 700; color: var(--soft); width: 42%; }
-    .c-review tr.is-total td { font: 800 20px var(--font-head); color: var(--navy); }
-    .c-pay { text-align: center; }
-    .c-pay__btn { background: #09a5db; color: #fff; border: 0; border-radius: 12px; padding: 16px 34px; font: 800 17px var(--font-body); cursor: pointer; margin-top: 14px; box-shadow: 0 8px 22px rgba(9,165,219,.35); }
-    .c-pay__btn:hover { filter: brightness(1.07); }
-    .c-receipt-wrap { max-width: 794px; margin: auto; }
-    .c-receipt { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow); position: relative; font-size: 13px; }
-    .c-receipt__top { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; border-bottom: 4px solid var(--gold); }
-    .c-receipt__top img { height: 44px; }
-    .c-receipt__meta { text-align: right; }
-    .c-receipt__meta b { font: 800 15px var(--font-head); color: var(--navy); letter-spacing: .06em; display: block; }
-    .c-receipt__meta small { color: var(--soft); font-size: 11px; }
-    .c-receipt__band { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 24px; color: #fff; background: linear-gradient(135deg, var(--navy), var(--navy-2)); }
-    .c-receipt__band small { opacity: .8; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; display: block; }
-    .c-receipt__band b { font: 800 24px var(--font-head); color: var(--gold-2); }
-    .c-badge { background: #e6f6ee; color: #0b5e37; font-weight: 700; font-size: 12px; padding: 6px 14px; border-radius: 999px; display: inline-flex; gap: 6px; align-items: center; }
-    .c-receipt__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; padding: 16px 24px 6px; }
-    .c-receipt__grid h4 { grid-column: span 2; font: 700 11px var(--font-head); text-transform: uppercase; letter-spacing: .1em; color: var(--blue); margin: 12px 0 2px; display: flex; align-items: center; gap: 10px; }
-    .c-receipt__grid h4::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-    .c-receipt__row { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid #eef2f7; }
-    .c-receipt__row span { color: var(--soft); }
-    .c-receipt__row b { text-align: right; word-break: break-word; }
-    .c-receipt__note { padding: 0 24px 14px; font-size: 11px; color: var(--soft); }
-    .c-receipt__foot { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 24px; background: #f4f7fb; border-top: 1px solid var(--line); font-size: 11px; color: var(--soft); }
-    .c-receipt__foot b { color: var(--navy); font: 700 12px var(--font-head); }
-    .c-offer { background: linear-gradient(135deg, var(--navy), var(--navy-2)); color: #fff; border-radius: 14px; padding: 22px; margin-bottom: 8px; }
-    .c-offer__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .c-offer__title { font: 800 22px var(--font-head); color: #fff; }
-    .c-offer__sym { display: inline-block; background: var(--gold); color: var(--navy); font: 800 12px var(--font-head); letter-spacing: .08em; padding: 5px 12px; border-radius: 999px; margin-top: 4px; }
-    .c-offer__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .c-offer__stat { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 12px 14px; }
-    .c-offer__stat small { display: block; color: rgba(255,255,255,.7); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-    .c-offer__stat b { font: 800 18px var(--font-head); color: var(--gold-2); }
-    .c-offer__desc { margin-top: 12px; font-size: 13px; color: rgba(255,255,255,.85); line-height: 1.55; }
-    .c-holder { background: #fff; border: 1.5px solid var(--line); border-radius: 14px; padding: 18px; margin-top: 14px; }
-    .c-holder__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    .c-holder__name { font: 800 18px var(--font-head); color: var(--navy); }
-    .c-holder__acc { font-size: 12px; color: var(--soft); }
-    .c-holder__pill { background: #e6f6ee; color: #0b5e37; font-weight: 700; font-size: 12px; padding: 6px 14px; border-radius: 999px; }
-    .c-holder__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .c-holder__stat { background: #f4f7fb; border-radius: 10px; padding: 12px 14px; }
-    .c-holder__stat small { display: block; color: var(--soft); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
-    .c-holder__stat b { font: 800 20px var(--font-head); color: var(--navy); }
-    .c-holder__meta { font-size: 12px; color: var(--soft); margin-top: 10px; }
-    .c-terms h3 { margin: 22px 0 8px; color: var(--navy); }
-    .c-terms li { margin: 5px 0 5px 20px; color: var(--soft); }
-    .c-terms p { color: var(--soft); }
-    .c-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--navy); color: #fff; padding: 13px 22px; border-radius: 12px; transition: transform .3s; z-index: 99; }
-    .c-toast.is-visible { transform: translateX(-50%) translateY(0); }
-    .c-footer { background: var(--navy); color: #cfe0f5; font-size: 13px; padding: 26px 0; }
-    .c-footer .u-wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .c-footer a { margin-right: 16px; cursor: pointer; color: inherit; text-decoration: none; }
-    .c-footer__logo { background: #fff; border-radius: 10px; padding: 6px 12px; display: inline-block; }
-    .c-footer__logo img { height: 30px; }
-    @media (max-width: 860px) {
-      .c-hero__grid, .c-grid-2, .c-how { grid-template-columns: 1fr; }
-      .c-trust .u-wrap, .c-how__steps { grid-template-columns: 1fr 1fr; }
-      .c-nav { display: none; }
-      .c-grid-2col, .c-verify__row, .c-holder__grid, .c-offer__grid { grid-template-columns: 1fr; }
-      .c-grid-2col .is-span-2 { grid-column: auto; }
-    }
-    @page { size: A4; margin: 10mm; }
-    @media print {
-      .c-header, .c-footer, .u-noprint { display: none !important; }
-      body { background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .u-page { padding: 0; }
-      .c-receipt { box-shadow: none; border: 1px solid var(--line); }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jaiz Bank Plc – Rights Issue</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#012446;--navy2:#053b72;--blue:#0157ad;--gold:#f5b400;--gold2:#ffd04d;--bg:#f4f7fb;--ink:#0f1b2d;--soft:#5b6b80;--line:#dbe3ee;--err:#c62f2f;--r:14px;--sh:0 10px 40px rgba(1,36,70,.12);--fb:'DM Sans',system-ui,sans-serif;--fh:'Sora','DM Sans',sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--fb);background:var(--bg);color:var(--ink);line-height:1.5}
+h2,h3{font-family:var(--fh);margin:0}
+.is-hidden{display:none!important}.req{color:var(--err)}
+.hdr{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 1px 0 var(--line)}
+.hdr div{max-width:1000px;margin:auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between}
+.brand{font:800 18px var(--fh);color:var(--navy);display:flex;align-items:center;gap:10px}.brand img{height:38px}
+.tag{background:var(--gold);color:var(--navy);font:800 11px var(--fh);letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:34px 20px 70px;text-align:center}
+.hero h1{font:800 clamp(26px,4.5vw,40px) var(--fh);margin:0 0 6px}.hero h1 span{color:var(--gold)}.hero p{margin:0;opacity:.88}
+.page{max-width:900px;margin:-44px auto 50px;padding:0 20px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:13px 26px;font:700 15px var(--fb);cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);box-shadow:0 8px 22px rgba(245,180,0,.35)}
+.navy{background:var(--navy);color:#fff}.out{background:#fff;color:var(--navy);border:2px solid var(--navy)}.sm{padding:9px 20px}
+.steps{display:flex;align-items:center;margin-bottom:18px;background:#fff;border-radius:var(--r);padding:14px 18px;box-shadow:var(--sh)}
+.st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--soft)}
+.st b{width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid var(--line);display:grid;place-items:center}
+.st.on,.st.done{color:var(--navy)}.st.on b{background:var(--gold);border-color:var(--gold)}.st.done b{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ln{flex:1;height:3px;background:var(--line);margin:0 8px;border-radius:3px}
+.card{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--sh)}
+.card>h2{color:var(--navy);font-size:24px;margin-bottom:6px}.card>p{color:var(--soft);margin:0}
+.sec{margin-top:26px;padding-top:24px;border-top:1px dashed var(--line);animation:up .35s}.sec.first{margin-top:20px;border:0;padding-top:0}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.sec-t{font:700 17px var(--fh);color:var(--navy);margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.sec-t::before{content:"";width:6px;height:22px;background:var(--gold);border-radius:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.span2{grid-column:span 2}
+.lbl{display:block;font-weight:700;font-size:13px;margin-bottom:6px}
+.in{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font:500 15px var(--fb);background:#fff;color:var(--ink);transition:.2s}
+.in:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(1,87,173,.12)}
+.in[readonly]{background:#eef3f9;color:var(--soft)}.in.bad{border-color:var(--err)}
+.fe{color:var(--err);font-size:12px;margin-top:4px;min-height:0}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.opt{border:2px solid var(--line);border-radius:12px;padding:16px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;transition:.2s}
+.opt svg{width:28px;height:28px;fill:var(--blue)}.opt small{color:var(--soft);font-size:11px}
+.opt:hover{border-color:var(--blue)}.opt.sel{border-color:var(--navy);background:#eef5fd;box-shadow:inset 0 0 0 1px var(--navy)}
+.ver{background:#f3f8ff;border:1.5px solid #bcd6f3;border-radius:12px;padding:18px}
+.vrow{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:10px}
+.msg{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:14px;font-weight:500}
+.ok{background:#e6f6ee;color:#0b5e37}.er{background:#fdecec;color:var(--err)}.inf{background:#fff7dd;color:#7a5a00}
+.calc{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:14px;padding:22px;margin-top:14px;text-align:center}
+.calc b.t{font:800 34px var(--fh);color:var(--gold2);display:block}
+.cr{display:flex;justify-content:space-between;max-width:320px;margin:0 auto 8px;font-size:14px}
+.acts{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.hold{border:1.5px solid var(--line);border-radius:14px;padding:18px}
+.hold-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.hold-n{font:800 18px var(--fh);color:var(--navy)}.hold-a{font-size:12px;color:var(--soft)}
+.pill{background:#e6f6ee;color:#0b5e37;font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px;height:fit-content}
+.hg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hs{background:#f4f7fb;border-radius:10px;padding:12px 14px}.hs small{display:block;color:var(--soft);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.hs b{font:800 20px var(--fh);color:var(--navy)}
+.meta{font-size:12px;color:var(--soft);margin-top:10px}
+.smart{position:relative}.smart .in{padding-left:46px;font-weight:600;letter-spacing:.02em}
+.smart svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:var(--blue);opacity:.7}
+.hint{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--soft)}
+.hint i{width:8px;height:8px;border-radius:50%;background:var(--line)}.hint.rin i{background:#0d7a47}.hint.chn i{background:var(--gold)}.hint.bad{color:var(--err)}.hint.bad i{background:var(--err)}
+.chk{display:flex;gap:12px;padding:14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;margin-top:10px;font-size:14px}
+.chk i{flex:none;width:22px;height:22px;border:2px solid var(--line);border-radius:6px;display:grid;place-items:center;color:#fff;font-size:13px;font-style:normal}
+.chk.on{border-color:var(--navy);background:#eef5fd}.chk.on i{background:var(--navy);border-color:var(--navy)}
+.rv{width:100%;border-collapse:collapse;margin-top:14px}.rv td{padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px;word-break:break-word}
+.rv td:first-child{font-weight:700;color:var(--soft);width:42%}.rv tr.tot td{font:800 20px var(--fh);color:var(--navy)}
+.pay{text-align:center}.pay-b{background:#09a5db;color:#fff;border:0;border-radius:12px;padding:16px 34px;font:800 17px var(--fb);cursor:pointer;margin-top:14px;box-shadow:0 8px 22px rgba(9,165,219,.35)}
+.rc{background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--sh);font-size:13px}
+.rc-top{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:4px solid var(--gold)}
+.rc-top b{font:800 15px var(--fh);color:var(--navy);display:block;text-align:right}.rc-top small{color:var(--soft);display:block;text-align:right;font-size:11px}
+.rc-band{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px;color:#fff;background:linear-gradient(135deg,var(--navy),var(--navy2))}
+.rc-band small{opacity:.8;font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:block}.rc-band b{font:800 24px var(--fh);color:var(--gold2)}
+.badge{background:#e6f6ee;color:#0b5e37;font-weight:700;font-size:12px;padding:6px 14px;border-radius:999px}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;padding:16px 24px 6px}
+.rc-grid h4{grid-column:span 2;font:700 11px var(--fh);text-transform:uppercase;letter-spacing:.1em;color:var(--blue);margin:12px 0 2px}
+.rr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #eef2f7}.rr span{color:var(--soft)}.rr b{text-align:right;word-break:break-word}
+.rc-note{padding:0 24px 14px;font-size:11px;color:var(--soft)}
+.rc-foot{display:flex;justify-content:space-between;gap:14px;padding:12px 24px;background:#f4f7fb;border-top:1px solid var(--line);font-size:11px;color:var(--soft)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:12px;transition:transform .3s;z-index:99}
+.toast.v{transform:translateX(-50%) translateY(0)}
+@media(max-width:700px){.g2,.vrow,.hg,.rc-grid{grid-template-columns:1fr}.span2,.rc-grid h4{grid-column:auto}.opts{grid-template-columns:1fr}.st span{display:none}.card{padding:20px}}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+.nav{display:flex;gap:24px}.nav a{font-weight:700;font-size:14px;padding:6px 0;border-bottom:3px solid transparent;color:inherit;text-decoration:none;cursor:pointer}.nav a:hover,.nav a.on{border-color:var(--gold)}
+.how{display:grid;grid-template-columns:1fr 3fr;gap:24px;align-items:center;background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:22px;padding:28px}
+.how-s{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.how-n{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800;margin-bottom:8px}
+.hh{background:radial-gradient(900px 450px at 85% 20%,#0b5fb3 0,transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;margin-top:36px}
+.hh-g{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;padding:50px 20px 60px;align-items:center}
+.hh h1{font:800 clamp(32px,5vw,54px) var(--fh);line-height:1.08;margin:18px 0 12px}.hh h1 span{color:var(--gold)}.hh p{opacity:.9;font-size:18px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.stat{border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.08);padding:12px 16px;min-width:120px;text-align:center}.stat b{display:block;font:800 20px var(--fh)}.stat small{font-size:12px;opacity:.85}
+.hacts{display:flex;gap:14px;flex-wrap:wrap}
+.qa{display:flex;flex-direction:column;gap:10px;color:var(--ink)}.qa .btn{justify-content:center;text-decoration:none}.qa h3{color:#011325;font-size:22px}.qa p{color:var(--soft);font-size:14px;margin:0 0 8px}
+.trust{background:#fff;border-bottom:1px solid var(--line)}.trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px}.trust div{font-weight:700;font-size:14px}
+.hg2{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;padding:40px 20px}.hg2 h2{color:var(--navy);font-size:24px;margin-bottom:10px}.hg2 p{color:var(--soft)}
+.faq{border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow:hidden}.faq button{all:unset;box-sizing:border-box;width:100%;padding:14px 18px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between}.faq div{max-height:0;overflow:hidden;transition:.3s;padding:0 18px;color:var(--soft);font-size:14px}.faq.open div{max-height:200px;padding-bottom:14px}.faq.open span{transform:rotate(45deg)}
+.terms h3{margin:22px 0 8px;color:var(--navy)}.terms li{margin:5px 0 5px 20px;color:var(--soft)}.terms p{color:var(--soft)}
+.pg{max-width:900px;margin:30px auto 50px;padding:0 20px}
+.foot{background:var(--navy);color:#cfe0f5;font-size:13px;padding:24px 0}.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}.foot a{color:inherit;text-decoration:none;margin-right:16px}
+.opts.two{grid-template-columns:1fr 1fr}.opt.row{flex-direction:row;justify-content:center}
+@media(max-width:860px){.nav{display:none}.how,.hh-g,.hg2{grid-template-columns:1fr}.how-s,.trust .wrap{grid-template-columns:1fr 1fr}}
+@page{size:A4;margin:10mm}
+@media print{.hdr,.hero,.steps,.noprint,.foot{display:none!important}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.page{margin:0}.rc{box-shadow:none;border:1px solid var(--line)}}
+</style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 1112 0v2h1a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1v-9a1 1 0 011-1zm2 0h8V8a4 4 0 10-8 0zm4 4a1.5 1.5 0 00-.7 2.8V19h1.4v-2.2A1.5 1.5 0 0012 14z"/></symbol>
-      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 2h8l6 6v13a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1zm7 1.5V9h5.5zM8 13h8v1.6H8zm0 3.5h8V18H8z"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5zm-1.2 13.4l6-6-1.4-1.4-4.6 4.6-2-2L7.4 12z"/></symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
-      <symbol id="i-pad" viewBox="0 0 24 24"><path d="M12 2a5 5 0 00-5 5v3H6a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1V11a1 1 0 00-1-1h-1V7a5 5 0 00-5-5zm-3 8V7a3 3 0 016 0v3zm3 4a2 2 0 011 3.7V20h-2v-2.3A2 2 0 0112 14z"/></symbol>
-      <symbol id="i-head" viewBox="0 0 24 24"><path d="M12 3a9 9 0 00-9 9v6a3 3 0 003 3h1a1 1 0 001-1v-7a1 1 0 00-1-1H5v-1a7 7 0 0114 0v1h-2a1 1 0 00-1 1v7a1 1 0 001 1h1v1h-6v2h6a3 3 0 003-3v-9a9 9 0 00-9-9z"/></symbol>
-      <symbol id="i-bank" viewBox="0 0 24 24"><path d="M12 2l10 5v2H2V7zM4 11h3v7H4zm6.5 0h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z"/></symbol>
-      <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></symbol>
-      <symbol id="i-card" viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 011 1v12a1 1 0 01-1 1H3a1 1 0 01-1-1V6a1 1 0 011-1zm1 4v2h16V9zm2 6v2h5v-2z"/></symbol>
-      <symbol id="i-play" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-2 6l7 4-7 4z"/></symbol>
-      <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 3h10v4H7zM5 8h14a2 2 0 012 2v6h-4v4H7v-4H3v-6a2 2 0 012-2zm4 7v4h6v-4z"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm-1.5 14.5L6 12l1.4-1.4 3.1 3.1 6.1-6.1L18 9z"/></symbol>
-      <symbol id="i-rights" viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></symbol>
-    </defs>
-  </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="u" viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></symbol>
+<symbol id="k" viewBox="0 0 24 24"><path d="M12 2l10 5v2H2V7zM4 11h3v7H4zm6.5 0h3v7h-3zM17 11h3v7h-3zM2 20h20v2H2z"/></symbol>
+<symbol id="s" viewBox="0 0 24 24"><path d="M10 2a8 8 0 105.3 14l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z"/></symbol>
+</defs></svg>
 
-  <header class="c-header">
-    <div class="u-wrap">
-      <a href="#/" class="c-header__logo"><img src="images/jaiz.png" alt="Jaiz Bank" onerror="this.style.display='none'"></a>
-      <nav class="c-nav">
-        <a href="#/" class="c-nav__link is-active">Home</a>
-        <a class="c-nav__link" data-scroll="how">How It Works</a>
-        <a class="c-nav__link" data-scroll="about">About IPO</a>
-        <a class="c-nav__link" data-scroll="faqs">FAQs</a>
-        <a href="#/rights" class="c-nav__link">Rights Issue</a>
-        <a href="#/terms" class="c-nav__link">Terms</a>
-      </nav>
-      <a class="c-btn c-btn--navy" href="#/apply" style="padding:10px 20px">Start Subscription</a>
-    </div>
-  </header>
+<header class="hdr"><div><a href="#/" class="brand" style="text-decoration:none"><img src="images/jaiz.png" alt="" onerror="this.style.display='none'"></a>
+<nav class="nav"><a href="#/" data-r="home">Home</a><a data-scroll="how">How It Works</a><a data-scroll="about">About IPO</a><a data-scroll="faqs">FAQs</a><a href="#/rights" data-r="rights">Rights Issue</a><a href="#/terms" data-r="terms">Terms</a></nav>
+<a class="btn navy sm" href="#/apply" style="text-decoration:none">Start Subscription</a></div></header>
+<main id="v-home">
+<div class="wrap" style="margin-top:36px"><div class="how" id="how">
+ <div><h2 style="font-size:24px">How It Works</h2><small>Follow these simple steps to subscribe</small></div>
+ <div class="how-s">
+  <div><div class="how-n">1</div><b>Fill Application</b><br><small>Verify &amp; enter details</small></div>
+  <div><div class="how-n">2</div><b>Review Summary</b><br><small>Accept terms</small></div>
+  <div><div class="how-n">3</div><b>Pay Securely</b><br><small>Via Paystack</small></div>
+  <div><div class="how-n">4</div><b>Get Receipt</b><br><small>Download &amp; track</small></div></div></div></div>
+<section class="hh"><div class="wrap hh-g">
+ <div><span class="tag">Public Offer &amp; Rights Issue 2026</span>
+  <h1>Jaiz Bank Plc<br><span>Share Subscription</span></h1>
+  <p>Secure your shares online — review everything before you pay.</p>
+  <div class="stats"><div class="stat"><b>₦7.8</b><small>Public Offer per unit</small></div><div class="stat"><b>10</b><small>Min units (Public Offer)</small></div><div class="stat"><b>₦500</b><small>Rights Issue per unit</small></div><div class="stat"><b>50</b><small>Multiples (Rights)</small></div></div>
+  <div class="hacts"><a class="btn gold" href="#/apply" style="text-decoration:none">Start Public Offer →</a><a class="btn out" href="#/rights" style="text-decoration:none">Rights Issue</a></div></div>
+ <div class="card qa"><h3>Quick Access</h3><p>Already started your application?</p>
+  <button class="btn navy" data-a="resume">Continue Public Offer</button>
+  <a class="btn gold" href="#/rights">Apply for Rights Issue</a>
+  <a class="btn out" href="#/terms">View Terms &amp; Conditions</a></div></div></section>
+<div class="trust"><div class="wrap"><div>🛡️ 100% Secure &amp; Reliable</div><div>⚡ Fast &amp; Easy Application</div><div>🔒 Your Data is Protected</div><div>🎧 24/7 Support</div></div></div>
+<div class="wrap hg2">
+ <div class="card" id="about"><h2>About Jaiz Bank Plc</h2><p>Jaiz Bank Plc is Nigeria's leading non-interest bank, committed to ethical, Shari'ah-compliant banking. This platform lets you apply for the Public Offer and exercise your Rights Issue online — securely, with full review before payment.</p><br><a class="btn navy" href="#/terms" style="text-decoration:none">Know More →</a></div>
+ <div class="card" id="faqs"><h2>Frequently Asked Questions</h2>
+  <div class="faq"><button data-faq>Who can apply for the Public Offer? <span>+</span></button><div>Individuals, parents/guardians applying for a minor, and registered corporate entities.</div></div>
+  <div class="faq"><button data-faq>Who can apply for the Rights Issue? <span>+</span></button><div>Existing Jaiz Bank Plc shareholders who held shares on or before the qualification date — as an individual, a minor (via guardian) or a corporate entity.</div></div>
+  <div class="faq"><button data-faq>How do I make payment? <span>+</span></button><div>Securely online with Paystack — card, bank transfer or USSD.</div></div></div></div>
+</main>
 
-  <main id="v-home">
-    <div class="u-wrap" style="margin-top: 3rem;">
-      <div class="c-how" id="how">
-        <div><h2 class="u-sora">How It Works</h2><small>Follow these simple steps to subscribe</small></div>
-        <div class="c-how__steps">
-          <div><div class="c-how__num">1</div><b>Fill Application</b><br><small>Verify &amp; enter details</small></div>
-          <div><div class="c-how__num">2</div><b>Review Summary</b><br><small>Accept terms</small></div>
-          <div><div class="c-how__num">3</div><b>Pay Securely</b><br><small>Via Paystack</small></div>
-          <div><div class="c-how__num">4</div><b>Get Receipt</b><br><small>Download &amp; track</small></div>
-        </div>
-      </div>
-    </div>
-    <section class="c-hero">
-      <div class="u-wrap c-hero__grid">
-        <div>
-          <span class="c-hero__tag">Public Offer &amp; Rights Issue 2026</span>
-          <h1 class="c-hero__title">Jaiz Bank Plc<br><span>Share Subscription</span></h1>
-          <p class="c-hero__sub">Secure your shares online — review everything before you pay.</p>
-          <div class="c-hero__stats">
-            <div class="c-stat"><b>₦7.8</b><small>Public Offer per unit</small></div>
-            <div class="c-stat"><b>10</b><small>Min units (Public Offer)</small></div>
-            <div class="c-stat"><b>₦500</b><small>Rights Issue per unit</small></div>
-            <div class="c-stat"><b>50</b><small>Multiples (Rights)</small></div>
-          </div>
-          <div class="c-hero__actions">
-            <a class="c-btn c-btn--gold" href="#/apply">Start Public Offer →</a>
-            <a class="c-btn c-btn--outline" href="#/rights" style="background:#fff">
-              <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-rights"/></svg> Rights Issue
-            </a>
-          </div>
-        </div>
-        <div class="c-card">
-          <h3 class="u-sora" style="font-size:22px; color:#011325">
-            <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-pad"/></svg> Quick Access
-          </h3>
-          <p style="color:var(--soft);font-size:14px;margin-bottom:18px">Already started your application?</p>
-          <button class="c-btn c-btn--navy" data-action="resume" style="width:100%;justify-content:center;margin-top:10px">Continue Public Offer</button>
-          <a class="c-btn c-btn--gold" href="#/rights" style="width:100%;justify-content:center;margin-top:10px">
-            <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-rights"/></svg> Apply for Rights Issue
-          </a>
-          <a class="c-btn c-btn--outline" href="#/terms" style="width:100%;justify-content:center;margin-top:10px">
-            <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-doc"/></svg> View Terms &amp; Conditions
-          </a>
-        </div>
-      </div>
-    </section>
-    <div class="c-trust">
-      <div class="u-wrap">
-        <div class="c-trust__item"><div class="c-trust__icon"><svg><use href="#i-shield"/></svg></div>100% Secure<br>&amp; Reliable</div>
-        <div class="c-trust__item"><div class="c-trust__icon"><svg><use href="#i-bolt"/></svg></div>Fast &amp; Easy<br>Application</div>
-        <div class="c-trust__item"><div class="c-trust__icon"><svg><use href="#i-lock"/></svg></div>Your Data<br>is Protected</div>
-        <div class="c-trust__item"><div class="c-trust__icon"><svg><use href="#i-head"/></svg></div>24/7 Support</div>
-      </div>
-    </div>
-    <div class="u-wrap c-grid-2">
-      <div class="c-card" id="about">
-        <h2>About Jaiz Bank Plc</h2>
-        <p>Jaiz Bank Plc is Nigeria's leading non-interest bank, committed to ethical, Shari'ah-compliant banking. This platform lets you apply for the Public Offer and exercise your Rights Issue online — securely, with full review before payment.</p>
-        <br>
-        <a class="c-btn c-btn--navy" href="#/terms">Know More →</a>
-      </div>
-      <div class="c-card" id="faqs">
-        <h2>Frequently Asked Questions</h2>
-        <div class="c-faq">
-          <button class="c-faq__q" data-faq>Who can apply for the Public Offer? <span>+</span></button>
-          <div class="c-faq__a">Individuals, parents/guardians applying for a minor, and registered corporate entities.</div>
-        </div>
-        <div class="c-faq">
-          <button class="c-faq__q" data-faq>Who can apply for the Rights Issue? <span>+</span></button>
-          <div class="c-faq__a">Existing Jaiz Bank Plc shareholders who held shares on or before the qualification date.</div>
-        </div>
-        <div class="c-faq">
-          <button class="c-faq__q" data-faq>How do I make payment? <span>+</span></button>
-          <div class="c-faq__a">Securely online with Paystack — card, bank transfer or USSD.</div>
-        </div>
-      </div>
-    </div>
-  </main>
+<section class="hero is-hidden" id="hero"><h1 id="heroT"></h1><p id="heroP"></p></section>
 
-  <!-- ============ PUBLIC OFFER (unchanged) ============ -->
-  <main id="v-apply" class="u-page is-hidden">
-    <div class="c-stepper" id="stepper"></div>
-    <div class="c-card" id="s1">
-      <h2>Application &amp; Shares</h2>
-      <p>Complete all sections. Fields marked <span class="u-req">*</span> are required.</p>
-      <div class="c-section" id="typS" style="margin-top:20px;border-top:0;padding-top:0">
-        <div class="c-section__title">Applicant Type <span class="u-req">*</span></div>
-        <div class="c-options" id="types" style="grid-template-columns:repeat(3,1fr)">
-          <div class="c-option" data-value="IND"><span><svg style="width:28px;height:28px;fill:var(--blue)"><use href="#i-user"/></svg></span><b>Individual</b></div>
-          <div class="c-option" data-value="MINOR"><span><svg style="width:28px;height:28px;fill:var(--blue)"><use href="#i-user"/></svg></span><b>Minor</b></div>
-          <div class="c-option" data-value="CORP"><span><svg style="width:28px;height:28px;fill:var(--blue)"><use href="#i-bank"/></svg></span><b>Corporate</b></div>
-        </div>
-      </div>
-      <div class="c-section is-hidden" id="verS">
-        <div class="c-section__title">Identity Verification</div>
-        <div class="c-verify">
-          <b id="vT"></b>
-          <div class="c-verify__row">
-            <input class="c-input" id="vId" inputmode="numeric">
-            <input class="c-input" id="vDob" type="date">
-            <button class="c-btn c-btn--gold" data-action="verify">Verify</button>
-          </div>
-          <div id="vMsg"></div>
-        </div>
-        <div class="is-hidden" id="bvnDetailsWrap" style="margin-top:14px">
-          <div class="c-msg c-msg--ok" style="margin:0 0 12px">✓ BVN details retrieved successfully.</div>
-          <div class="c-grid-2col">
-            <div class="is-span-2"><label class="c-label">BVN</label><input class="c-input" id="bvn" readonly></div>
-            <div><label class="c-label">BVN First Name</label><input class="c-input" id="bvnFn" readonly></div>
-            <div><label class="c-label">BVN Last Name</label><input class="c-input" id="bvnLn" readonly></div>
-          </div>
-        </div>
-        <div class="is-hidden" id="ninWrap" style="margin-top:14px">
-          <label class="c-label">NIN <span class="u-req">*</span></label>
-          <div class="c-verify__row" style="grid-template-columns:1fr auto">
-            <input class="c-input" id="nin" inputmode="numeric" maxlength="11" placeholder="11-digit NIN">
-            <button class="c-btn c-btn--gold" data-action="validate-nin">Validate NIN</button>
-          </div>
-          <div class="c-field-error" id="ninE"></div>
-          <div id="ninMsg"></div>
-        </div>
-        <div class="is-hidden" id="ninDetailsWrap" style="margin-top:12px">
-          <div class="c-msg c-msg--ok" style="margin:0 0 12px">✓ NIN validated successfully.</div>
-          <div class="c-grid-2col">
-            <div><label class="c-label">NIN First Name</label><input class="c-input" id="ninFn" readonly></div>
-            <div><label class="c-label">NIN Middle Name</label><input class="c-input" id="ninMn" readonly></div>
-            <div><label class="c-label">NIN Last Name</label><input class="c-input" id="ninLn" readonly></div>
-            <div><label class="c-label">NIN Date of Birth</label><input class="c-input" id="ninDob" readonly></div>
-          </div>
-        </div>
-        <div class="is-hidden" id="rcWrap" style="margin-top:14px">
-          <div class="c-msg c-msg--info" style="margin:0 0 14px">Enter your company registration details below.</div>
-          <div class="c-grid-2col">
-            <div><label class="c-label">RC Number <span class="u-req">*</span></label><input class="c-input" id="rcNum" maxlength="20" placeholder="e.g. RC123456"></div>
-            <div><label class="c-label">RC Date <span class="u-req">*</span></label><input class="c-input" id="rcDate" type="date"></div>
-            <div class="is-span-2"><label class="c-label">TIN Number <span class="u-req">*</span></label><input class="c-input" id="tin" maxlength="20" placeholder="e.g. 12345678-0001"></div>
-          </div>
-        </div>
-      </div>
-      <div class="c-section is-hidden" id="detS">
-        <div class="c-section__title">Your Details</div>
-        <div class="c-msg c-msg--info" style="margin:0 0 14px">Confirm your phone and email — your receipt and status updates are sent here.</div>
-        <div class="c-grid-2col">
-          <div><label class="c-label" id="nameLabel">Full Name</label><input class="c-input" id="fn" readonly></div>
-          <div id="dobWrap"><label class="c-label">Date of Birth</label><input class="c-input" id="dob" readonly></div>
-          <div>
-            <label class="c-label">Phone Number <span class="u-req">*</span></label>
-            <input class="c-input" id="ph" type="tel" maxlength="14" placeholder="08012345678">
-            <div class="c-field-error" id="phE"></div>
-          </div>
-          <div>
-            <label class="c-label">Email Address <span class="u-req">*</span></label>
-            <input class="c-input" id="em" type="email" placeholder="name@example.com">
-            <div class="c-field-error" id="emE"></div>
-          </div>
-          <div class="is-span-2"><label class="c-label">Residential / Registered Address</label><input class="c-input" id="ad" readonly></div>
-        </div>
-      </div>
-      <div class="c-section is-hidden" id="capS">
-        <div class="c-section__title">Capital Market Details</div>
-        <label class="c-label">Do you have a CSCS number?</label>
-        <div class="c-options" id="cscsO" style="grid-template-columns:1fr 1fr">
-          <div class="c-option" data-value="yes"><b>Yes</b></div>
-          <div class="c-option is-selected" data-value="no"><b>No</b></div>
-        </div>
-        <div id="cscsBox" class="is-hidden" style="margin-top:14px">
-          <label class="c-label">Stockbroker <span class="u-req">*</span></label>
-          <select class="c-select" id="brkSelect"><option value="">— Select stockbroker —</option></select>
-          <div class="c-field-error" id="brkErr"></div>
-        </div>
-      </div>
-      <div class="c-section is-hidden" id="shS">
-        <div class="c-section__title">Share Purchase</div>
-        <div class="c-msg c-msg--info" style="margin:0 0 14px">Minimum <b>10 units</b>, maximum <b>2,000,000 units</b> at <b>₦7.8/unit</b>. Units must be in multiples of 10.</div>
-        <label class="c-label">Number of Units <span class="u-req">*</span></label>
-        <input class="c-input" id="qty" type="number" min="10" max="2000000" step="10" placeholder="e.g. 100">
-        <div class="c-field-error" id="qtyE"></div>
-        <div class="c-calc">
-          <div class="c-calc__row"><span>Subtotal</span><span id="sub">₦0.00</span></div>
-          <div class="c-calc__row"><span>Fees &amp; charges</span><span id="fee">₦0.00</span></div>
-          <small>Total Payable</small><b class="c-calc__total" id="tot">₦0.00</b>
-        </div>
-      </div>
-      <div class="c-section is-hidden" id="divS">
-        <div class="c-section__title">Dividend Account Verification <span class="u-req">*</span></div>
-        <div class="c-verify">
-          <p style="color:var(--soft);font-size:14px;margin-bottom:12px">Where should we pay your dividends when they're declared?</p>
-          <div class="c-grid-2col">
-            <div><label class="c-label">Account Number <span class="u-req">*</span></label><input class="c-input" id="dA" inputmode="numeric" maxlength="10" placeholder="10-digit NUBAN"></div>
-            <div><label class="c-label">Bank <span class="u-req">*</span></label><select class="c-select" id="dB"><option value="">— Select bank —</option></select></div>
-          </div>
-          <div id="dM"></div>
-          <div id="dOk" class="is-hidden c-msg c-msg--ok">
-            <small>Verified Account Name</small>
-            <div class="u-sora" style="font-size:18px" id="dN"></div>
-            <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
-              <button class="c-btn c-btn--navy c-btn--sm" data-action="confirm-div-yes">Yes, Confirm</button>
-              <button class="c-btn c-btn--outline c-btn--sm" data-action="confirm-div-no">No, Change</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="c-actions">
-        <span></span>
-        <button class="c-btn c-btn--gold" data-action="to-summary">Review Summary →</button>
-      </div>
-    </div>
-    <div class="c-card is-hidden" id="s2">
-      <h2>Application Summary</h2>
-      <p>Review every detail carefully before proceeding to payment.</p>
-      <table class="c-review" id="rv" style="margin-top:14px"></table>
-      <div class="c-section">
-        <div class="c-section__title">Declarations, Data Consent &amp; Terms</div>
-        <div class="c-check" data-check><span class="c-check__box">✓</span><span>I confirm that the information provided is true and complete, and that I am the lawful applicant or authorised to apply.</span></div>
-        <div class="c-check" data-check><span class="c-check__box">✓</span><span><b>I Agree &amp; Consent</b> — I have read and accept the Jaiz Bank Plc Public Offer <a href="#/terms" target="_blank" style="color:var(--blue);font-weight:700">Terms &amp; Conditions</a>, and consent to the use of my data (NDPR).</span></div>
-      </div>
-      <div class="c-actions">
-        <button class="c-btn c-btn--outline" data-action="back-to-edit">← Back to Edit</button>
-        <button class="c-btn c-btn--gold" id="subBtn" disabled data-action="to-payment">Proceed to Payment →</button>
-      </div>
-    </div>
-    <div class="c-card c-pay is-hidden" id="s3">
-      <h2>Complete Payment</h2>
-      <p>You'll pay through Paystack's secure checkout.</p>
-      <div class="c-calc">
-        <small>AMOUNT TO PAY</small>
-        <b class="c-calc__total" id="pA"></b>
-        <small id="pU"></small>
-      </div>
-      <div class="c-msg c-msg--info" style="text-align:left">Payment confirms receipt of your funds only. Acceptance, allotment or refund are confirmed separately by the registrar / receiving agent.</div>
-      <button class="c-pay__btn" id="pBtn" data-action="pay">
-        <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-lock"/></svg> Pay with Paystack
-      </button>
-      <p style="font-size:12px;color:var(--soft);margin-top:12px">PCI-DSS compliant • Processed by Paystack</p>
-      <div class="c-actions" style="justify-content:center">
-        <button class="c-btn c-btn--outline" data-action="back-to-summary">← Back to Summary</button>
-      </div>
-    </div>
-  </main>
+<main class="page is-hidden" id="v-rights">
+<div class="steps" id="stepper"></div>
 
-  <!-- ============ RIGHTS ISSUE ============ -->
-  <main id="v-rights" class="u-page is-hidden">
-    <div class="c-stepper" id="rStepper"></div>
+<!-- 1 SEARCH -->
+<div class="card" id="r1">
+  <h2>Search Rights Register</h2>
+  <p>Enter your <b>Registrar Account Number</b> (e.g. 1142014) or your <b>CHN</b> (e.g. C1261450OR).</p>
+  <div class="sec first">
+    <label class="lbl" for="q">Registrar Account Number or CHN <span class="req">*</span></label>
+    <div class="smart"><svg><use href="#s"/></svg><input class="in" id="q" autocomplete="off" spellcheck="false" maxlength="20" placeholder="1142014  or  C1261450OR"></div>
+    <div class="hint" id="hint"><i></i><span id="hintT">Enter your Registrar Account Number or CHN.</span></div>
+    <div id="qMsg"></div>
+    <div class="acts"><span></span><button class="btn gold" data-a="search">Search →</button></div>
+  </div>
+</div>
 
-    <!-- Step 1: Search (Registrar Account only) -->
-    <div class="c-card" id="r1">
-      <div class="c-section">
-        <div class="c-section__title">Search Rights Register</div>
-        <div class="c-grid-2col">
-          <div class="is-span-2">
-            <label class="c-label">Registrar Account Number (1142014) <span class="u-req">*</span></label>
-            <input class="c-input" id="rSearchReg" inputmode="numeric" placeholder="e.g. 1142014" maxlength="20">
-          </div>
-        </div>
-        <div id="rSearchMsg"></div>
-        <div class="c-actions" style="margin-top:20px">
-          <span></span>
-          <button class="c-btn c-btn--gold" data-action="rights-search">Search →</button>
-        </div>
+<!-- 2 DETAILS -->
+<div class="card is-hidden" id="r2">
+  <h2>Your Holding &amp; Verification</h2>
+  <p>Confirm your holding, choose applicant type, verify, and select units.</p>
+
+  <div class="sec first"><div class="sec-t">Holding Details (from registrar)</div><div id="holder"></div></div>
+
+  <div class="sec">
+    <div class="sec-t">Applicant Type <span class="req">*</span></div>
+    <div class="opts" id="types">
+      <div class="opt" data-v="IND"><svg><use href="#u"/></svg><b>Individual</b><small>Applying for yourself</small></div>
+      <div class="opt" data-v="MINOR"><svg><use href="#u"/></svg><b>Minor</b><small>Parent / guardian applies</small></div>
+      <div class="opt" data-v="CORP"><svg><use href="#k"/></svg><b>Corporate</b><small>Registered company</small></div>
+    </div>
+  </div>
+
+  <div class="sec is-hidden" id="verS">
+    <div class="sec-t">Identity Verification</div>
+    <div class="ver">
+      <b id="vTitle">Verify with BVN &amp; Date of Birth</b>
+      <div class="vrow" id="vRow">
+        <input class="in" id="bvn" inputmode="numeric" maxlength="11" placeholder="11-digit BVN">
+        <input class="in" id="dob" type="date">
+        <button class="btn gold" data-a="verify">Verify</button>
+      </div>
+      <div id="vMsg"></div>
+    </div>
+
+    <div class="is-hidden" id="bvnWrap" style="margin-top:14px">
+      <div class="msg ok" style="margin:0 0 12px">✓ BVN details retrieved successfully.</div>
+      <div class="g2">
+        <div class="span2"><label class="lbl">BVN</label><input class="in" id="bvnV" readonly></div>
+        <div><label class="lbl">BVN First Name</label><input class="in" id="bvnF" readonly></div>
+        <div><label class="lbl">BVN Last Name</label><input class="in" id="bvnL" readonly></div>
+        <div class="span2"><label class="lbl" id="nameLbl">Full Name (from BVN)</label><input class="in" id="fullName" readonly></div>
       </div>
     </div>
 
-    <!-- Step 2: Holder + BVN verify + Remaining details -->
-    <div class="c-card is-hidden" id="r2">
-      <h2>Your Holding &amp; Verification</h2>
-      <p>Confirm your holding, then verify with BVN and complete the required details.</p>
-
-      <div class="c-section" style="margin-top:20px;border-top:0;padding-top:0">
-        <div class="c-section__title">Holding Details (from registrar)</div>
-        <div id="rHolderCard"></div>
+    <div class="is-hidden" id="ninWrap" style="margin-top:14px">
+      <label class="lbl">Minor's NIN <span class="req">*</span></label>
+      <div class="vrow" style="grid-template-columns:1fr auto">
+        <input class="in" id="nin" inputmode="numeric" maxlength="11" placeholder="11-digit NIN">
+        <button class="btn gold" data-a="nin">Validate NIN</button>
       </div>
-
-      <div class="c-section">
-        <div class="c-section__title">Identity Verification</div>
-        <div class="c-verify">
-          <b>Verify with BVN &amp; Date of Birth</b>
-          <div class="c-verify__row">
-            <input class="c-input" id="rBvn" inputmode="numeric" maxlength="11" placeholder="11-digit BVN">
-            <input class="c-input" id="rDob" type="date">
-            <button class="c-btn c-btn--gold" data-action="rights-verify">Verify</button>
-          </div>
-          <div id="rVerifyMsg"></div>
-        </div>
-
-        <div class="is-hidden" id="rBvnDetailsWrap" style="margin-top:14px">
-          <div class="c-msg c-msg--ok" style="margin:0 0 12px">✓ BVN details retrieved successfully.</div>
-          <div class="c-grid-2col">
-            <div class="is-span-2"><label class="c-label">BVN</label><input class="c-input" id="rBvnVal" readonly></div>
-            <div><label class="c-label">BVN First Name</label><input class="c-input" id="rBvnFn" readonly></div>
-            <div><label class="c-label">BVN Last Name</label><input class="c-input" id="rBvnLn" readonly></div>
-            <div class="is-span-2"><label class="c-label">Full Name (from BVN)</label><input class="c-input" id="rFullName" readonly></div>
-          </div>
-        </div>
+      <div class="fe" id="ninE"></div><div id="ninMsg"></div>
+    </div>
+    <div class="is-hidden" id="ninDet" style="margin-top:12px">
+      <div class="msg ok" style="margin:0 0 12px">✓ NIN validated successfully.</div>
+      <div class="g2">
+        <div><label class="lbl">NIN First Name</label><input class="in" id="nF" readonly></div>
+        <div><label class="lbl">NIN Middle Name</label><input class="in" id="nM" readonly></div>
+        <div><label class="lbl">NIN Last Name</label><input class="in" id="nL" readonly></div>
+        <div><label class="lbl">NIN Date of Birth</label><input class="in" id="nD" readonly></div>
       </div>
+    </div>
 
-      <div class="c-section is-hidden" id="rContactSection">
-        <div class="c-section__title">Contact Details <span class="u-req">*</span></div>
-        <div class="c-grid-2col">
-          <div>
-            <label class="c-label">Phone Number <span class="u-req">*</span></label>
-            <input class="c-input" id="rPhone" type="tel" maxlength="14" placeholder="08012345678">
-            <div class="c-field-error" id="rPhoneE"></div>
-          </div>
-          <div>
-            <label class="c-label">Email <span class="u-req">*</span></label>
-            <input class="c-input" id="rEmail" type="email" placeholder="name@example.com">
-            <div class="c-field-error" id="rEmailE"></div>
-          </div>
-        </div>
+    <div class="is-hidden" id="rcWrap" style="margin-top:14px">
+      <div class="msg inf" style="margin:0 0 14px">Enter your company registration details below.</div>
+      <div class="g2">
+        <div><label class="lbl">RC Number <span class="req">*</span></label><input class="in" id="rcNum" maxlength="20" placeholder="e.g. RC123456"></div>
+        <div><label class="lbl">RC Date <span class="req">*</span></label><input class="in" id="rcDate" type="date"></div>
+        <div class="span2"><label class="lbl">TIN Number <span class="req">*</span></label><input class="in" id="tin" maxlength="20" placeholder="e.g. 12345678-0001"></div>
       </div>
+    </div>
+  </div>
 
-      <div class="c-section is-hidden" id="rDividendSection">
-        <div class="c-section__title">Dividend Account <span class="u-req">*</span></div>
-        <div class="c-grid-2col">
-          <div>
-            <label class="c-label">Dividend Account Number <span class="u-req">*</span></label>
-            <input class="c-input" id="rDivAcc" inputmode="numeric" maxlength="10" placeholder="10-digit NUBAN">
-            <div class="c-field-error" id="rDivE"></div>
-          </div>
-          <div>
-            <label class="c-label">Dividend Bank Code <span class="u-req">*</span></label>
-            <select class="c-select" id="rDivBankCode"><option value="">— Select bank —</option></select>
-            <div class="c-field-error" id="rDivBankE"></div>
-          </div>
+  <div class="sec is-hidden" id="conS">
+    <div class="sec-t">Contact Details <span class="req">*</span></div>
+    <div class="g2">
+      <div><label class="lbl">Phone Number <span class="req">*</span></label><input class="in" id="ph" type="tel" maxlength="14" placeholder="08012345678"><div class="fe" id="phE"></div></div>
+      <div><label class="lbl">Email <span class="req">*</span></label><input class="in" id="em" type="email" placeholder="name@example.com"><div class="fe" id="emE"></div></div>
+    </div>
+  </div>
+
+  <div class="sec is-hidden" id="divS">
+    <div class="sec-t">Dividend Account Verification <span class="req">*</span></div>
+    <div class="ver">
+      <p style="color:var(--soft);font-size:14px;margin:0 0 12px">Where should we pay your dividends when they're declared?</p>
+      <div class="g2">
+        <div><label class="lbl">Dividend Account Number <span class="req">*</span></label><input class="in" id="dA" inputmode="numeric" maxlength="10" placeholder="10-digit NUBAN"><div class="fe" id="dAE"></div></div>
+        <div><label class="lbl">Bank <span class="req">*</span></label><select class="in" id="dB"><option value="">— Select bank —</option></select><div class="fe" id="dBE"></div></div>
+      </div>
+      <div id="dM"></div>
+      <div id="dOk" class="is-hidden msg ok">
+        <small>Verified Account Name</small>
+        <div style="font:800 18px var(--fh)" id="dN"></div>
+        <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn navy sm" data-a="divYes">Yes, Confirm</button>
+          <button class="btn out sm" data-a="divNo">No, Change</button>
         </div>
       </div>
-
-      <div class="c-actions">
-        <button class="c-btn c-btn--outline" data-action="rights-back-search">← Back to Search</button>
-        <button class="c-btn c-btn--gold" data-action="rights-to-units">Continue to Units →</button>
-      </div>
     </div>
+  </div>
 
-    <!-- Step 3: Units -->
-    <div class="c-card is-hidden" id="r3">
-      <h2>Units to Take Up</h2>
-      <p>Select how many of your entitled rights you wish to exercise.</p>
-
-      <div class="c-section" style="margin-top:20px;border-top:0;padding-top:0">
-        <div class="c-section__title">Subscription</div>
-        <div class="c-msg c-msg--info" style="margin:0 0 14px">
-          You may take up to your <b>right due</b>. Units must be in multiples of <b id="rMultNote">50</b>.
-        </div>
-        <label class="c-label">Units to Take Up <span class="u-req">*</span></label>
-        <input class="c-input" id="rUnits" type="number" step="1" placeholder="e.g. 500">
-        <div class="c-field-error" id="rUnitsErr"></div>
-        <div class="c-calc">
-          <div class="c-calc__row"><span>Right Due</span><span id="rRightDue">—</span></div>
-          <div class="c-calc__row"><span>Units Selected</span><span id="rUnitsSel">0</span></div>
-          <div class="c-calc__row"><span>Price per Unit</span><span id="rPrice">—</span></div>
-          <small>Total Payable</small><b class="c-calc__total" id="rTotal">₦0.00</b>
-        </div>
-      </div>
-
-      <div class="c-actions">
-        <button class="c-btn c-btn--outline" data-action="rights-back-investor">← Back</button>
-        <button class="c-btn c-btn--gold" id="rReviewBtn" disabled data-action="rights-review">Review Summary →</button>
-      </div>
+  <div class="sec is-hidden" id="unS">
+    <div class="sec-t">Units to Take Up <span class="req">*</span></div>
+    <div class="msg inf" style="margin:0 0 14px">You may take up to your <b>right due</b>. Units must be in multiples of <b id="multN">50</b>.</div>
+    <label class="lbl">Units to Take Up <span class="req">*</span></label>
+    <input class="in" id="units" type="number" step="50" placeholder="e.g. 500">
+    <div class="fe" id="unE"></div>
+    <div class="calc">
+      <div class="cr"><span>Right Due</span><span id="cDue">—</span></div>
+      <div class="cr"><span>Units Selected</span><span id="cSel">0</span></div>
+      <div class="cr"><span>Price per Unit</span><span id="cPrice">—</span></div>
+      <small>Total Payable</small><b class="t" id="cTot">₦0.00</b>
     </div>
+  </div>
 
-    <!-- Step 4: Summary -->
-    <div class="c-card is-hidden" id="r4">
-      <h2>Rights Subscription Summary</h2>
-      <p>Review every detail carefully before proceeding to payment.</p>
-      <table class="c-review" id="rSummaryTable" style="margin-top:14px"></table>
-      <div class="c-section">
-        <div class="c-section__title">Declarations, Data Consent &amp; Terms</div>
-        <div class="c-check" data-rcheck><span class="c-check__box">✓</span><span>I confirm that the information above is correct and that I am the named rights holder.</span></div>
-        <div class="c-check" data-rcheck><span class="c-check__box">✓</span><span><b>I Agree &amp; Consent</b> — I have read and accept the Jaiz Bank Plc Rights Issue <a href="#/terms" target="_blank" style="color:var(--blue);font-weight:700">Terms &amp; Conditions</a>, and consent to the use of my data (NDPR).</span></div>
-      </div>
-      <div class="c-actions">
-        <button class="c-btn c-btn--outline" data-action="rights-back-units">← Back</button>
-        <button class="c-btn c-btn--gold" id="rSubmitBtn" disabled data-action="rights-to-payment">Proceed to Payment →</button>
-      </div>
-    </div>
+  <div class="acts">
+    <button class="btn out" data-a="backSearch">← Back to Search</button>
+    <button class="btn gold" id="revBtn" disabled data-a="review">Review Summary →</button>
+  </div>
+</div>
 
-    <!-- Step 5: Payment -->
-    <div class="c-card c-pay is-hidden" id="r5">
-      <h2>Complete Payment</h2>
-      <p>You'll pay through Paystack's secure checkout.</p>
-      <div class="c-calc">
-        <small>AMOUNT TO PAY</small>
-        <b class="c-calc__total" id="rPayAmount"></b>
-        <small id="rPayUnits"></small>
-      </div>
-      <div class="c-msg c-msg--info" style="text-align:left">Payment confirms receipt of your funds only. Acceptance and allotment are confirmed separately by the registrar / receiving agent.</div>
-      <button class="c-pay__btn" id="rPayBtn" data-action="rights-pay">
-        <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-lock"/></svg> Pay with Paystack
-      </button>
-      <p style="font-size:12px;color:var(--soft);margin-top:12px">PCI-DSS compliant • Processed by Paystack</p>
-      <div class="c-actions" style="justify-content:center">
-        <button class="c-btn c-btn--outline" data-action="rights-back-summary">← Back to Summary</button>
-      </div>
-    </div>
-  </main>
+<!-- 3 SUMMARY -->
+<div class="card is-hidden" id="r3">
+  <h2>Rights Subscription Summary</h2>
+  <p>Review every detail carefully before proceeding to payment.</p>
+  <table class="rv" id="rv"></table>
+  <div class="sec">
+    <div class="sec-t">Declarations, Data Consent &amp; Terms</div>
+    <div class="chk" data-chk><i>✓</i><span>I confirm that the information above is correct and that I am the named rights holder (or authorised to apply on their behalf).</span></div>
+    <div class="chk" data-chk><i>✓</i><span><b>I Agree &amp; Consent</b> — I have read and accept the Jaiz Bank Plc Rights Issue Terms &amp; Conditions, and consent to the use of my data (NDPR).</span></div>
+  </div>
+  <div class="acts">
+    <button class="btn out" data-a="backDetails">← Back</button>
+    <button class="btn gold" id="subBtn" disabled data-a="toPay">Proceed to Payment →</button>
+  </div>
+</div>
 
-  <main id="v-terms" class="u-page c-terms is-hidden">
-    <div class="c-card">
-      <a href="javascript:history.back()" class="c-btn c-btn--outline c-btn--sm">← Back</a>
-      <h2 style="margin-top:18px">Jaiz Bank Plc — Public Offer &amp; Rights Issue Terms</h2>
-      <h3>1. Data Usage Consent</h3>
-      <p>By proceeding, you consent to the collection, processing and use of your personal information for the Jaiz Bank Plc Public Offer and Rights Issue subscriptions, in accordance with the Nigeria Data Protection Regulation (NDPR) and applicable law.</p>
-      <h3>2. Information Collected</h3>
-      <ul><li>Full name, date of birth, gender, maiden name</li><li>Bank Verification Number (BVN) / NIN / RC Number / TIN</li><li>CHN / CSCS account number (Rights Issue)</li><li>Contact details (phone, email, address)</li><li>Registrar account number (Rights Issue)</li><li>Debit and dividend bank account details</li></ul>
-      <h3>3. Purpose of Data Processing</h3>
-      <ul><li>Identity verification through BVN, NIN, RC or account validation</li><li>Fetching your rights entitlement from the registrar</li><li>Processing your share and rights subscriptions</li><li>Crediting shares to your CSCS account</li><li>Processing dividend payments</li><li>Regulatory compliance and reporting</li></ul>
-      <h3>4. Public Offer Terms</h3>
-      <ul><li>Individual applicants must be 18 years or older</li><li>Minor applications must be submitted by a parent/guardian with valid NIN</li><li>Corporate applicants must provide a valid RC Number, RC Date and TIN</li><li>Minimum subscription is 10 units, in multiples of 10, at ₦7.8 per unit</li></ul>
-      <h3>5. Rights Issue Terms</h3>
-      <ul><li>Only shareholders who held Jaiz Bank Plc shares on or before the qualification date are eligible</li><li>Rights are exercisable in proportion to your holding</li><li>Units must be taken up in multiples specified by the offer</li><li>You cannot take up more than your right due</li></ul>
-      <h3>6. Common Terms</h3>
-      <ul><li>Allotment is at the discretion of Jaiz Bank Plc and the issuing houses</li><li>Shares are credited electronically to your CSCS account</li><li>Refunds (if any) are paid to your designated account</li></ul>
-      <h3>7. Contact</h3>
-      <p>Jaiz Bank Plc — Support Team · shares@jaizbank.com</p>
-      <p style="margin-top:18px;font-size:12px">Last updated: November 2026</p>
-    </div>
-  </main>
+<!-- 4 PAYMENT -->
+<div class="card pay is-hidden" id="r4">
+  <h2>Complete Payment</h2>
+  <p>You'll pay through Paystack's secure checkout.</p>
+  <div class="calc"><small>AMOUNT TO PAY</small><b class="t" id="pAmt"></b><small id="pUnits"></small></div>
+  <div class="msg inf" style="text-align:left">Payment confirms receipt of your funds only. Acceptance and allotment are confirmed separately by the registrar / receiving agent.</div>
+  <button class="pay-b" data-a="pay">🔒 Pay with Paystack</button>
+  <p style="font-size:12px;color:var(--soft);margin-top:12px">PCI-DSS compliant • Processed by Paystack</p>
+  <div class="acts" style="justify-content:center"><button class="btn out" data-a="backSummary">← Back to Summary</button></div>
+</div>
 
-  <main id="v-receipt" class="u-page is-hidden">
-    <div class="c-receipt-wrap">
-      <div class="c-receipt" id="rcp"></div>
-      <div class="u-noprint" style="text-align:center;margin-top:18px">
-        <button class="c-btn c-btn--navy" data-action="print">
-          <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-print"/></svg> Print / Save PDF
-        </button>
-        <a class="c-btn c-btn--outline" href="#/">Back to Home</a>
-      </div>
-    </div>
-  </main>
+<!-- 5 RECEIPT -->
+<div id="r5" class="is-hidden">
+  <div class="rc" id="rcp"></div>
+  <div class="noprint" style="text-align:center;margin-top:18px">
+    <button class="btn navy" data-a="print">Print / Save PDF</button>
+    <button class="btn out" data-a="again">New Application</button>
+  </div>
+</div>
+</main>
 
-  <main id="v-rights-receipt" class="u-page is-hidden">
-    <div class="c-receipt-wrap">
-      <div class="c-receipt" id="rrRcp"></div>
-      <div class="u-noprint" style="text-align:center;margin-top:18px">
-        <button class="c-btn c-btn--navy" data-action="print">
-          <svg style="width:1em;height:1em;fill:currentColor"><use href="#i-print"/></svg> Print / Save PDF
-        </button>
-        <a class="c-btn c-btn--outline" href="#/">Back to Home</a>
-      </div>
-    </div>
-  </main>
+<main class="page is-hidden" id="v-apply">
+<div class="steps" id="pStepper"></div>
+<div class="card" id="p1">
+ <h2>Application &amp; Shares</h2><p>Complete all sections. Fields marked <span class="req">*</span> are required.</p>
+ <div class="sec first"><div class="sec-t">Applicant Type <span class="req">*</span></div><div class="opts" id="pTypes">
+      <div class="opt" data-v="IND"><svg><use href="#u"/></svg><b>Individual</b><small>Applying for yourself</small></div>
+      <div class="opt" data-v="MINOR"><svg><use href="#u"/></svg><b>Minor</b><small>Parent / guardian applies</small></div>
+      <div class="opt" data-v="CORP"><svg><use href="#k"/></svg><b>Corporate</b><small>Registered company</small></div></div></div>
 
-  <footer class="c-footer">
-    <div class="u-wrap">
-      <span class="c-footer__logo"><img src="images/jaiz.png" alt="Jaiz Bank" onerror="this.style.display='none'"></span>
-      <span><a href="#/terms">Terms &amp; Conditions</a><a>Privacy Policy</a><a>Contact Us</a></span>
-      <span>© 2026 Jaiz Bank Plc. All rights reserved.</span>
-    </div>
-  </footer>
+ <div class="sec is-hidden" id="pVerS"><div class="sec-t">Identity Verification</div>
+  <div class="ver"><b id="pVT">Verify with BVN &amp; Date of Birth</b>
+   <div class="vrow" id="pVRow"><input class="in" id="pBvn" inputmode="numeric" maxlength="11" placeholder="11-digit BVN"><input class="in" id="pDob" type="date"><button class="btn gold" data-a="pVerify">Verify</button></div><div id="pVMsg"></div></div>
+  <div class="is-hidden" id="pBvnW" style="margin-top:14px"><div class="msg ok" style="margin:0 0 12px">✓ BVN details retrieved successfully.</div>
+   <div class="g2"><div class="span2"><label class="lbl">BVN</label><input class="in" id="pBvnV" readonly></div><div><label class="lbl">BVN First Name</label><input class="in" id="pBvnF" readonly></div><div><label class="lbl">BVN Last Name</label><input class="in" id="pBvnL" readonly></div></div></div>
+  <div class="is-hidden" id="pNinW" style="margin-top:14px"><label class="lbl">NIN <span class="req">*</span></label>
+   <div class="vrow" style="grid-template-columns:1fr auto"><input class="in" id="pNin" inputmode="numeric" maxlength="11" placeholder="11-digit NIN"><button class="btn gold" data-a="pNin">Validate NIN</button></div><div class="fe" id="pNinE"></div><div id="pNinMsg"></div></div>
+  <div class="is-hidden" id="pNinDet" style="margin-top:12px"><div class="msg ok" style="margin:0 0 12px">✓ NIN validated successfully.</div>
+   <div class="g2"><div><label class="lbl">NIN First Name</label><input class="in" id="pnF" readonly></div><div><label class="lbl">NIN Middle Name</label><input class="in" id="pnM" readonly></div><div><label class="lbl">NIN Last Name</label><input class="in" id="pnL" readonly></div><div><label class="lbl">NIN Date of Birth</label><input class="in" id="pnD" readonly></div></div></div>
+  <div class="is-hidden" id="pRcW" style="margin-top:14px"><div class="msg inf" style="margin:0 0 14px">Enter your company registration details below.</div>
+   <div class="g2"><div><label class="lbl">RC Number <span class="req">*</span></label><input class="in" id="pRc" maxlength="20" placeholder="e.g. RC123456"></div><div><label class="lbl">RC Date <span class="req">*</span></label><input class="in" id="pRcD" type="date"></div><div class="span2"><label class="lbl">TIN Number <span class="req">*</span></label><input class="in" id="pTin" maxlength="20" placeholder="e.g. 12345678-0001"></div></div></div>
+ </div>
 
-  <div class="c-toast" id="toast" role="status" aria-live="polite"></div>
+ <div class="sec is-hidden" id="pDetS"><div class="sec-t">Your Details</div>
+  <div class="msg inf" style="margin:0 0 14px">Confirm your phone and email — your receipt and status updates are sent here.</div>
+  <div class="g2"><div><label class="lbl" id="pNameL">Full Name</label><input class="in" id="pName" readonly></div>
+   <div id="pDobW"><label class="lbl">Date of Birth</label><input class="in" id="pDobV" readonly></div>
+   <div><label class="lbl">Phone Number <span class="req">*</span></label><input class="in" id="pPh" type="tel" maxlength="14" placeholder="08012345678"><div class="fe" id="pPhE"></div></div>
+   <div><label class="lbl">Email Address <span class="req">*</span></label><input class="in" id="pEm" type="email" placeholder="name@example.com"><div class="fe" id="pEmE"></div></div>
+   <div class="span2"><label class="lbl">Residential / Registered Address</label><input class="in" id="pAd" readonly></div></div></div>
 
-  <script src="https://js.paystack.co/v1/inline.js"></script>
-  <script>
-  (function () {
-    'use strict';
+ <div class="sec is-hidden" id="pCapS"><div class="sec-t">Capital Market Details</div>
+  <label class="lbl">Do you have a CSCS number?</label>
+  <div class="opts two" id="pCs"><div class="opt row" data-v="yes"><b>Yes</b></div><div class="opt row sel" data-v="no"><b>No</b></div></div>
+  <div class="is-hidden" id="pCsBox" style="margin-top:14px"><label class="lbl">Stockbroker <span class="req">*</span></label><select class="in" id="pBrk"><option value="">— Select stockbroker —</option></select><div class="fe" id="pBrkE"></div></div></div>
 
-    const CONFIG = Object.freeze({
-      price: 7.8, minUnits: 10, maxUnits: 2000000, unitMultiple: 10,
-      feeFlat: 0, feePct: 0,
-      paystackKey: 'pk_test_7031e4607969441b8dfbdb62fe689faef0e9dd94',
-      storageKey: 'jaiz_ipo_state',
-      banks: ['Jaiz Bank','Access Bank','GTBank','First Bank','UBA','Zenith Bank','Fidelity Bank','Stanbic IBTC','Sterling Bank','Union Bank','Wema Bank','Polaris Bank','Kuda','Opay','PalmPay'],
-      bankCodes: [
-        { name: 'Jaiz Bank', code: '301' },
-        { name: 'Access Bank', code: '044' },
-        { name: 'GTBank', code: '058' },
-        { name: 'First Bank', code: '011' },
-        { name: 'UBA', code: '033' },
-        { name: 'Zenith Bank', code: '057' },
-        { name: 'Fidelity Bank', code: '070' },
-        { name: 'Stanbic IBTC', code: '221' },
-        { name: 'Sterling Bank', code: '232' },
-        { name: 'Union Bank', code: '032' },
-        { name: 'Wema Bank', code: '035' },
-        { name: 'Polaris Bank', code: '076' },
-        { name: 'Kuda', code: '50211' },
-        { name: 'Opay', code: '999992' },
-        { name: 'PalmPay', code: '999991' }
-      ],
-      brokers: ['Stanbic IBTC Stockbrokers','Meristem Stockbrokers','CardinalStone Securities','Chapel Hill Denham','FSDH Securities','ARM Securities','Cordros Securities','Vetiva Securities','Afrinvest Securities','Investment One Stockbrokers'],
-      phoneRegex: /^(0|\+?234)[789][01]\d{8}$/,
-      emailRegex: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
-      ninRegex: /^\d{11}$/,
-      routes: ['home','apply','rights','terms','receipt','rights-receipt'],
-      rights: {
-        equityOfferingId: 'a922a6b5-2f01-4c44-93a3-79d0d3e2b123',
-        offerName: 'Jaiz Bank Plc', symbol: 'JAIZ', price: 500, multiples: 50,
-        qualificationDate: '2024-11-08T17:44:29.197+01:00',
-        api: {
-          base: '',
-          offers: '/Offers?equityOfferingType=rightoffer',
-          rights: '/Rights',
-          validate: '/CreateSubscription'
-        }
-      }
-    });
+ <div class="sec is-hidden" id="pShS"><div class="sec-t">Share Purchase</div>
+  <div class="msg inf" style="margin:0 0 14px">Minimum <b>10 units</b>, maximum <b>2,000,000 units</b> at <b>₦7.8/unit</b>. Units must be in multiples of 10.</div>
+  <label class="lbl">Number of Units <span class="req">*</span></label><input class="in" id="pQty" type="number" min="10" max="2000000" step="10" placeholder="e.g. 100"><div class="fe" id="pQtyE"></div>
+  <div class="calc"><div class="cr"><span>Subtotal</span><span id="pSub">₦0.00</span></div><div class="cr"><span>Fees &amp; charges</span><span id="pFee">₦0.00</span></div><small>Total Payable</small><b class="t" id="pTot">₦0.00</b></div></div>
 
-    const $ = (id) => document.getElementById(id);
-    const DOM = {
-      toast: $('toast'), stepper: $('stepper'), rStepper: $('rStepper'),
-      views: CONFIG.routes.reduce((a,r)=>(a[r]=$('v-'+r),a),{}),
-      steps: { 1:$('s1'), 2:$('s2'), 3:$('s3') },
-      typeOptions: $('types'), verifySection: $('verS'), verifyTitle: $('vT'),
-      verifyId: $('vId'), verifyDob: $('vDob'), verifyMsg: $('vMsg'),
-      bvnDetailsWrap: $('bvnDetailsWrap'), bvn: $('bvn'), bvnFirstName: $('bvnFn'), bvnLastName: $('bvnLn'),
-      detailsSection: $('detS'), nameLabel: $('nameLabel'), fullName: $('fn'),
-      dob: $('dob'), dobWrap: $('dobWrap'), address: $('ad'),
-      phone: $('ph'), phoneError: $('phE'), email: $('em'), emailError: $('emE'),
-      ninWrap: $('ninWrap'), nin: $('nin'), ninError: $('ninE'), ninMsg: $('ninMsg'),
-      ninDetailsWrap: $('ninDetailsWrap'), ninFirstName: $('ninFn'), ninMiddleName: $('ninMn'), ninLastName: $('ninLn'), ninDob: $('ninDob'),
-      rcWrap: $('rcWrap'), rcNum: $('rcNum'), rcDate: $('rcDate'), tin: $('tin'),
-      capitalSection: $('capS'), cscsOptions: $('cscsO'), cscsBox: $('cscsBox'),
-      brokerSelect: $('brkSelect'), brokerError: $('brkErr'),
-      sharesSection: $('shS'), qty: $('qty'), qtyError: $('qtyE'),
-      subtotal: $('sub'), fees: $('fee'), total: $('tot'),
-      dividendSection: $('divS'), divAcc: $('dA'), divBank: $('dB'), divMsg: $('dM'), divOk: $('dOk'), divName: $('dN'),
-      reviewTable: $('rv'), submitBtn: $('subBtn'),
-      checkboxes: () => document.querySelectorAll('[data-check]'),
-      payAmount: $('pA'), payUnits: $('pU'), payBtn: $('pBtn'), receipt: $('rcp'),
-      rSteps: { 1:$('r1'), 2:$('r2'), 3:$('r3'), 4:$('r4'), 5:$('r5') },
-      offerPrice: $('offerPrice'), offerMultiples: $('offerMultiples'), offerQualDate: $('offerQualDate'),
-      rSearchReg: $('rSearchReg'), rSearchMsg: $('rSearchMsg'),
-      rHolderCard: $('rHolderCard'),
-      rBvn: $('rBvn'), rDob: $('rDob'), rVerifyMsg: $('rVerifyMsg'),
-      rBvnDetailsWrap: $('rBvnDetailsWrap'),
-      rBvnVal: $('rBvnVal'), rBvnFn: $('rBvnFn'), rBvnLn: $('rBvnLn'), rFullName: $('rFullName'),
-      rContactSection: $('rContactSection'),
-      rPhone: $('rPhone'), rPhoneE: $('rPhoneE'),
-      rEmail: $('rEmail'), rEmailE: $('rEmailE'),
-      rDividendSection: $('rDividendSection'),
-      rDivAcc: $('rDivAcc'), rDivE: $('rDivE'),
-      rDivBankCode: $('rDivBankCode'), rDivBankE: $('rDivBankE'),
-      rUnits: $('rUnits'), rUnitsErr: $('rUnitsErr'),
-      rRightDue: $('rRightDue'), rUnitsSel: $('rUnitsSel'), rPrice: $('rPrice'), rTotal: $('rTotal'), rMultNote: $('rMultNote'),
-      rReviewBtn: $('rReviewBtn'), rSummaryTable: $('rSummaryTable'), rSubmitBtn: $('rSubmitBtn'),
-      rPayAmount: $('rPayAmount'), rPayUnits: $('rPayUnits'), rPayBtn: $('rPayBtn'),
-      rightsReceipt: $('rrRcp')
-    };
+ <div class="sec is-hidden" id="pDivS"><div class="sec-t">Dividend Account Verification <span class="req">*</span></div>
+  <div class="ver"><p style="color:var(--soft);font-size:14px;margin:0 0 12px">Where should we pay your dividends when they're declared?</p>
+   <div class="g2"><div><label class="lbl">Account Number <span class="req">*</span></label><input class="in" id="pDA" inputmode="numeric" maxlength="10" placeholder="10-digit NUBAN"><div class="fe" id="pDAE"></div></div>
+    <div><label class="lbl">Bank <span class="req">*</span></label><select class="in" id="pDB"><option value="">— Select bank —</option></select><div class="fe" id="pDBE"></div></div></div>
+   <div id="pDM"></div>
+   <div id="pDOk" class="is-hidden msg ok"><small>Verified Account Name</small><div style="font:800 18px var(--fh)" id="pDN"></div>
+    <div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn navy sm" data-a="pDivYes">Yes, Confirm</button><button class="btn out sm" data-a="pDivNo">No, Change</button></div></div></div></div>
 
-    const Utils = {
-      formatNaira: (n) => '₦' + Number(n).toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }),
-      escapeHtml: (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
-      formatDate: (v) => { if(!v) return ''; const d = new Date(v); if(isNaN(d.getTime())) return v; return d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}); },
-      sleep: (ms) => new Promise(r => setTimeout(r, ms)),
-      ref: () => 'JZIPO' + Date.now().toString().slice(-9),
-      rref: () => 'JZRGT' + Date.now().toString().slice(-9),
-      normalizeName: (s) => String(s || '').replace(/`/g, '').replace(/\s+/g, ' ').trim()
-    };
+ <div class="acts"><span></span><button class="btn gold" data-a="pReview">Review Summary →</button></div>
+</div>
 
-    const State = {
-      data: { applicantType:'', verified:false, identity:'', hasCscs:'no', broker:'', dividendConfirmed:false, ninValidated:false, step:1, reference:'', units:0, total:0, bank:'', summaryRows:[], payment:null },
-      rights: {
-        holder: null,
-        bvn: '', dob: '', bvnVerified: false, bvnDetails: null,
-        email: '', phone: '',
-        divAcc: '', divBankCode: '', divBankName: '',
-        units: 0, total: 0, reference: '',
-        summaryRows: [], payment: null, step: 1
-      },
-      save(){ try{ sessionStorage.setItem(CONFIG.storageKey, JSON.stringify({type:this.data.applicantType})); }catch(e){} },
-      clear(){ try{ sessionStorage.removeItem(CONFIG.storageKey); }catch(e){} }
-    };
+<div class="card is-hidden" id="p2"><h2>Application Summary</h2><p>Review every detail carefully before proceeding to payment.</p>
+ <table class="rv" id="pRv"></table>
+ <div class="sec"><div class="sec-t">Declarations, Data Consent &amp; Terms</div>
+  <div class="chk" data-pchk><i>✓</i><span>I confirm that the information provided is true and complete, and that I am the lawful applicant or authorised to apply.</span></div>
+  <div class="chk" data-pchk><i>✓</i><span><b>I Agree &amp; Consent</b> — I have read and accept the Jaiz Bank Plc Public Offer <a href="#/terms" target="_blank" style="color:var(--blue);font-weight:700">Terms &amp; Conditions</a>, and consent to the use of my data (NDPR).</span></div></div>
+ <div class="acts"><button class="btn out" data-a="pBack">← Back to Edit</button><button class="btn gold" id="pSubBtn" disabled data-a="pToPay">Proceed to Payment →</button></div></div>
 
-    const Validator = {
-      phone: (v) => CONFIG.phoneRegex.test(v.replace(/\s/g,'')),
-      email: (v) => CONFIG.emailRegex.test(v),
-      units: (v) => {
-        const q = Number(v);
-        if(!q) return 'Enter number of units';
-        if(q < CONFIG.minUnits) return `Minimum is ${CONFIG.minUnits} units`;
-        if(q > CONFIG.maxUnits) return `Maximum is ${CONFIG.maxUnits.toLocaleString()} units`;
-        if(q % CONFIG.unitMultiple) return `Units must be in multiples of ${CONFIG.unitMultiple}`;
-        return '';
-      }
-    };
+<div class="card pay is-hidden" id="p3"><h2>Complete Payment</h2><p>You'll pay through Paystack's secure checkout.</p>
+ <div class="calc"><small>AMOUNT TO PAY</small><b class="t" id="poAmt"></b><small id="pUn"></small></div>
+ <div class="msg inf" style="text-align:left">Payment confirms receipt of your funds only. Acceptance, allotment or refund are confirmed separately by the registrar / receiving agent.</div>
+ <button class="pay-b" data-a="pPay">🔒 Pay with Paystack</button><p style="font-size:12px;color:var(--soft);margin-top:12px">PCI-DSS compliant • Processed by Paystack</p>
+ <div class="acts" style="justify-content:center"><button class="btn out" data-a="pBackSum">← Back to Summary</button></div></div>
 
-    const UI = {
-      toast(msg, dur = 2800){ DOM.toast.textContent = msg; DOM.toast.classList.add('is-visible'); clearTimeout(UI._t); UI._t = setTimeout(()=>DOM.toast.classList.remove('is-visible'), dur); },
-      show(el, v = true){ const n = typeof el==='string' ? $(el) : el; if(n) n.classList.toggle('is-hidden', !v); },
-      message(c, type, html){ const n = typeof c==='string' ? $(c) : c; if(!n) return; const cls = {ok:'c-msg--ok',error:'c-msg--error',info:'c-msg--info'}[type]||'c-msg--info'; n.innerHTML = `<div class="c-msg ${cls}">${html}</div>`; },
-      clearMessage(c){ const n = typeof c==='string' ? $(c) : c; if(n) n.innerHTML = ''; },
-      setError(input, errEl, msg){ if(input) input.classList.toggle('is-invalid', !!msg); if(errEl) errEl.textContent = msg || ''; },
-      renderStepper(el, labels, cur){ el.innerHTML = labels.map((l,i)=>{const n=i+1;const cls=n===cur?'is-active':n<cur?'is-done':'';const m=n<cur?'✓':n;return `<div class="c-stepper__step ${cls}"><b>${m}</b>${l}</div>`;}).join('<div class="c-stepper__line"></div>'); },
-      pickOption(container, cb){ if(!container) return; container.querySelectorAll('.c-option').forEach(o=>{ o.addEventListener('click', ()=>{ container.querySelectorAll('.c-option').forEach(x=>x.classList.remove('is-selected')); o.classList.add('is-selected'); cb(o.dataset.value); }); }); },
-      fillBanks(sel){ if(!sel) return; CONFIG.banks.forEach((b,i)=>sel.add(new Option(b, String(i+1)))); },
-      fillBankCodes(sel){ if(!sel) return; CONFIG.bankCodes.forEach(b=>sel.add(new Option(b.name, b.code))); },
-      fillBrokers(sel){ if(!sel) return; CONFIG.brokers.forEach(b=>sel.add(new Option(b,b))); }
-    };
+<div id="p4" class="is-hidden"><div class="rc" id="pRcp"></div>
+ <div class="noprint" style="text-align:center;margin-top:18px"><button class="btn navy" data-a="print">Print / Save PDF</button> <a class="btn out" href="#/" style="text-decoration:none" data-a="pAgain">Back to Home</a></div></div>
+</main>
 
-    const Api = {
-      async verifyIdentity(id, dob, type){
-        await Utils.sleep(700);
-        const names = 'ADAMU IBRAHIM MUSA'.split(' ');
-        const bvn = '22' + String(id).slice(-9).padStart(9,'0');
-        const dobStr = dob ? new Date(dob).toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'}) : '';
-        if(type === 'CORP') return { fullName:'ADAMU IBRAHIM MUSA ENTERPRISES LTD', dob:'', address:'12 Ahmadu Bello Way, Kaduna, Nigeria', bvn, bvnFirstName:names[0], bvnLastName:names[2] };
-        const name = type === 'MINOR' ? 'ADAMU IBRAHIM MUSA (MINOR)' : 'ADAMU IBRAHIM MUSA';
-        return { fullName:name, dob:dobStr, address:'12 Ahmadu Bello Way, Kaduna, Nigeria', bvn, bvnFirstName:names[0], bvnLastName:names[2] };
-      },
-      async validateNin(nin){ await Utils.sleep(600); return { nin, firstName:'IBRAHIM', middleName:'ADAMU', lastName:'MUSA', dob:'12 March 2015' }; },
-      async resolveAccount(){ await Utils.sleep(700); return { accountName:'ADAMU IBRAHIM MUSA' }; },
+<main class="pg terms is-hidden" id="v-terms"><div class="card">
+ <a href="javascript:history.back()" class="btn out sm" style="text-decoration:none">← Back</a>
+ <h2 style="margin-top:18px">Jaiz Bank Plc — Public Offer &amp; Rights Issue Terms</h2>
+ <h3>1. Data Usage Consent</h3><p>By proceeding, you consent to the collection, processing and use of your personal information for the Jaiz Bank Plc Public Offer and Rights Issue subscriptions, in accordance with the Nigeria Data Protection Regulation (NDPR) and applicable law.</p>
+ <h3>2. Information Collected</h3><ul><li>Full name, date of birth, gender, maiden name</li><li>Bank Verification Number (BVN) / NIN / RC Number / TIN</li><li>CHN / CSCS account number (Rights Issue)</li><li>Contact details (phone, email, address)</li><li>Registrar account number (Rights Issue)</li><li>Debit and dividend bank account details</li></ul>
+ <h3>3. Purpose of Data Processing</h3><ul><li>Identity verification through BVN, NIN, RC or account validation</li><li>Fetching your rights entitlement from the registrar</li><li>Processing your share and rights subscriptions</li><li>Crediting shares to your CSCS account</li><li>Processing dividend payments</li><li>Regulatory compliance and reporting</li></ul>
+ <h3>4. Public Offer Terms</h3><ul><li>Individual applicants must be 18 years or older</li><li>Minor applications must be submitted by a parent/guardian with valid NIN</li><li>Corporate applicants must provide a valid RC Number, RC Date and TIN</li><li>Minimum subscription is 10 units, in multiples of 10, at ₦7.8 per unit</li></ul>
+ <h3>5. Rights Issue Terms</h3><ul><li>Only shareholders who held Jaiz Bank Plc shares on or before the qualification date are eligible</li><li>Applications may be made as an Individual, a Minor (by a parent/guardian with the minor's valid NIN) or a Corporate entity (valid RC Number, RC Date and TIN)</li><li>Rights are exercisable in proportion to your holding</li><li>Units must be taken up in multiples specified by the offer</li><li>You cannot take up more than your right due</li></ul>
+ <h3>6. Common Terms</h3><ul><li>Allotment is at the discretion of Jaiz Bank Plc and the issuing houses</li><li>Shares are credited electronically to your CSCS account</li><li>Refunds (if any) are paid to your designated account</li></ul>
+ <h3>7. Contact</h3><p>Jaiz Bank Plc — Support Team · shares@jaizbank.com</p><p style="margin-top:18px;font-size:12px">Last updated: November 2026</p></div></main>
 
-      async searchRights({ registrationNumber }){
-        const base = CONFIG.rights.api.base || '';
-        if(base){
-          const qs = new URLSearchParams({ equityOfferingId: CONFIG.rights.equityOfferingId });
-          if(registrationNumber) qs.set('registrationNumber', registrationNumber);
-          try {
-            const res = await fetch(base + CONFIG.rights.api.rights + '?' + qs.toString());
-            const json = await res.json();
-            if(json && Array.isArray(json.data)) return json.data;
-            return [];
-          } catch(e){ /* fall through */ }
-        }
-        await Utils.sleep(700);
-        const sample = [
-          { fullName:'YETUNDE AJIBOYE', registrarAccount:'1142014', chnNumber:'C1261450OR', qualifiedUnits:2868, rightDue:573, amount:573000, qualificationDate:CONFIG.rights.qualificationDate, address:'2 Idumagbo Avenue, Lagos Island, Lagos', phoneNumber:'2348023263902', emailAddress:null, offerType:'Right Offer', id:'holder-1' },
-          { fullName:'EMMANUEL OWOLABI', registrarAccount:'468725', chnNumber:'C1261451OR', qualifiedUnits:1433, rightDue:286, amount:286000, qualificationDate:CONFIG.rights.qualificationDate, address:'Assembly of God, Owerri, Imo', phoneNumber:'2348053436202', emailAddress:null, offerType:'Right Offer', id:'holder-2' }
-        ];
-        const acc = (registrationNumber||'').trim();
-        return sample.filter(h => h.registrarAccount === acc);
-      },
+<footer class="foot"><div class="wrap"><span class="brand" style="color:#fff">Jaiz Bank Plc</span><span><a href="#/terms">Terms &amp; Conditions</a><a>Privacy Policy</a><a>Contact Us</a></span><span>© 2026 Jaiz Bank Plc. All rights reserved.</span></div></footer>
 
-      async validateSubscription(payload){
-        const base = CONFIG.rights.api.base || '';
-        if(base){
-          try {
-            const res = await fetch(base + CONFIG.rights.api.validate, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(payload)
-            });
-            const json = await res.json();
-            return json;
-          } catch(e){ /* fall through */ }
-        }
-        await Utils.sleep(900);
-        return { responseCode: '00', responseMessage: 'Successful', requestId: 'mock-' + Date.now() };
-      }
-    };
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+(function(){
+'use strict';
+const CFG={price:500,mult:50,key:'pk_test_7031e4607969441b8dfbdb62fe689faef0e9dd94',qual:'2024-11-08T17:44:29.197+01:00',
+ offerId:'a922a6b5-2f01-4c44-93a3-79d0d3e2b123',
+ banks:[['Jaiz Bank','301'],['Access Bank','044'],['GTBank','058'],['First Bank','011'],['UBA','033'],['Zenith Bank','057'],['Fidelity Bank','070'],['Stanbic IBTC','221'],['Sterling Bank','232'],['Union Bank','032'],['Wema Bank','035'],['Polaris Bank','076'],['Kuda','50211'],['Opay','999992'],['PalmPay','999991']],
+ phone:/^(0|\+?234)[789][01]\d{8}$/,email:/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,nin:/^\d{11}$/};
+const $=id=>document.getElementById(id);
+const show=(e,v=true)=>(typeof e==='string'?$(e):e).classList.toggle('is-hidden',!v);
+const hideAll=a=>a.forEach(i=>show(i,false));
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=n=>'₦'+Number(n).toLocaleString('en-NG',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fd=v=>{if(!v)return'—';const d=new Date(v);return isNaN(d)?v:d.toLocaleDateString('en-GB',{day:'2-digit',month:'long',year:'numeric'})};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const msg=(id,t,h)=>{$(id).innerHTML=`<div class="msg ${{ok:'ok',error:'er',info:'inf'}[t]}">${h}</div>`};
+const clr=id=>{$(id).innerHTML=''};
+const err=(i,e,m)=>{$(i).classList.toggle('bad',!!m);$(e).textContent=m||''};
+let tt;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('v');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('v'),2800)};
+const typeLbl=t=>t==='MINOR'?'Minor':t==='CORP'?'Corporate':'Individual';
+const detect=v=>{const s=String(v||'').trim().toUpperCase();if(!s)return{t:'empty'};
+ if(/^\d{4,12}$/.test(s))return{t:'rin',v:s};
+ if(/^[A-Z]{1,3}\d{4,}[A-Z0-9]*$/.test(s)||(/^[A-Z0-9]{6,}$/.test(s)&&/[A-Z]/.test(s)))return{t:'chn',v:s};
+ return{t:'bad',v:s}};
 
-    const Router = {
-      current(){ const h = location.hash.replace('#/','')||'home'; return CONFIG.routes.includes(h)?h:'home'; },
-      navigate(v){ CONFIG.routes.forEach(r=>UI.show(DOM.views[r], r===v)); window.scrollTo(0,0); if(v==='receipt') PublicOffer.receipt.render(); if(v==='rights-receipt') Rights.receipt.render(); if(v==='rights') Rights.init(); },
-      init(){ window.addEventListener('hashchange', ()=>Router.navigate(Router.current())); Router.navigate(Router.current()); }
-    };
+/* ---- mock API (swap for real endpoints) ---- */
+const SAMPLE=[
+ {fullName:'YETUNDE AJIBOYE',rin:'1142014',chn:'C1261450OR',qualified:2868,due:573,amount:573000,addr:'2 Idumagbo Avenue, Lagos Island, Lagos',phone:'2348023263902',email:null},
+ {fullName:'EMMANUEL OWOLABI',rin:'468725',chn:'C1261451OR',qualified:1433,due:286,amount:286000,addr:'Assembly of God, Owerri, Imo',phone:'2348053436202',email:null}];
+const API={
+ async search(k,v){await sleep(600);return SAMPLE.filter(h=>k==='rin'?h.rin===v:h.chn===v)},
+ async bvn(id,dob,type){await sleep(700);
+  const corp=type==='CORP';
+  return{bvn:'22'+String(id).slice(-9).padStart(9,'0'),first:'ADAMU',last:'MUSA',
+   name:corp?'ADAMU IBRAHIM MUSA ENTERPRISES LTD':'ADAMU IBRAHIM MUSA'}},
+ async nin(n){await sleep(600);return{first:'IBRAHIM',middle:'ADAMU',last:'MUSA',dob:'12 March 2015'}},
+ async account(){await sleep(700);return{name:'ADAMU IBRAHIM MUSA'}},
+ async subscribe(p){await sleep(800);return{responseCode:'00'}}
+};
 
-    /* ================= PUBLIC OFFER (unchanged) ================= */
-    const PublicOffer = {
-      setApplicantType(v){
-        State.data.applicantType = v; State.data.verified = false; State.data.ninValidated = false;
-        UI.show(DOM.verifySection, true); UI.show(DOM.detailsSection, false); UI.show(DOM.capitalSection, false);
-        UI.show(DOM.sharesSection, false); UI.show(DOM.dividendSection, false);
-        UI.show(DOM.bvnDetailsWrap, false); UI.show(DOM.ninDetailsWrap, false);
-        if(v==='CORP'){ DOM.nameLabel.textContent='Company Name'; DOM.dobWrap.classList.add('is-hidden'); DOM.verifyDob.value=''; }
-        else { DOM.nameLabel.textContent = v==='MINOR'?'Guardian Full Name':'Full Name'; DOM.dobWrap.classList.remove('is-hidden'); }
-        DOM.verifyTitle.textContent = 'Verify with BVN & Date of Birth';
-        DOM.verifyId.placeholder = v==='MINOR'?'11-digit BVN (Minor)': v==='CORP'?'11-digit BVN (Corporate)':'11-digit BVN';
-        DOM.verifyId.maxLength = 11; DOM.verifyId.value = '';
-        UI.clearMessage(DOM.verifyMsg);
-      },
-      async verify(){
-        const type = State.data.applicantType;
-        const id = DOM.verifyId.value.trim();
-        const dob = DOM.verifyDob.value;
-        if(!type){ UI.message(DOM.verifyMsg,'error','Select an applicant type first.'); return; }
-        if(id.length !== 11){ UI.message(DOM.verifyMsg,'error','Enter a valid 11-digit BVN.'); return; }
-        if(type !== 'CORP' && !dob){ UI.message(DOM.verifyMsg,'error','Enter date of birth.'); return; }
-        UI.message(DOM.verifyMsg,'info','Verifying…');
-        try {
-          const r = await Api.verifyIdentity(id, dob, type);
-          State.data.verified = true; State.data.identity = id;
-          DOM.fullName.value = r.fullName; DOM.dob.value = r.dob || ''; DOM.address.value = r.address;
-          DOM.bvn.value = r.bvn; DOM.bvnFirstName.value = r.bvnFirstName; DOM.bvnLastName.value = r.bvnLastName;
-          UI.show(DOM.bvnDetailsWrap, true);
-          ['detS','capS','shS','divS'].forEach(k=>UI.show(k));
-          if(type === 'MINOR'){ UI.show(DOM.ninWrap,true); UI.show(DOM.rcWrap,false); UI.show(DOM.ninDetailsWrap,false); DOM.nin.value=''; DOM.ninError.textContent=''; UI.clearMessage(DOM.ninMsg); State.data.ninValidated=false; }
-          else if(type === 'CORP'){ UI.show(DOM.rcWrap,true); UI.show(DOM.ninWrap,false); UI.show(DOM.ninDetailsWrap,false); DOM.rcNum.value=''; DOM.rcDate.value=''; DOM.tin.value=''; }
-          else { UI.show(DOM.ninWrap,false); UI.show(DOM.rcWrap,false); UI.show(DOM.ninDetailsWrap,false); }
-          UI.message(DOM.verifyMsg,'ok','✓ Verified successfully. Details loaded below.');
-          State.save();
-        } catch(e){ UI.message(DOM.verifyMsg,'error','Verification failed. Please try again.'); }
-      },
-      async validateNin(){
-        const nin = DOM.nin.value.replace(/\D/g,'');
-        DOM.nin.value = nin;
-        if(!CONFIG.ninRegex.test(nin)){ DOM.ninError.textContent='Enter a valid 11-digit NIN'; DOM.nin.classList.add('is-invalid'); State.data.ninValidated=false; UI.show(DOM.ninDetailsWrap,false); return; }
-        DOM.ninError.textContent=''; DOM.nin.classList.remove('is-invalid');
-        UI.message(DOM.ninMsg,'info','Validating NIN…');
-        try {
-          const r = await Api.validateNin(nin);
-          State.data.ninValidated = true;
-          DOM.ninFirstName.value = r.firstName; DOM.ninMiddleName.value = r.middleName; DOM.ninLastName.value = r.lastName; DOM.ninDob.value = r.dob;
-          UI.show(DOM.ninDetailsWrap, true); DOM.nin.setAttribute('readonly','readonly');
-          UI.message(DOM.ninMsg,'ok','✓ NIN validated successfully.');
-        } catch(e){ State.data.ninValidated=false; UI.show(DOM.ninDetailsWrap,false); UI.message(DOM.ninMsg,'error','NIN validation failed.'); }
-      },
-      validatePhone(){ const v = DOM.phone.value; const ok = Validator.phone(v); UI.setError(DOM.phone, DOM.phoneError, ok || !v ? '' : 'Enter a valid Nigerian phone number'); return ok; },
-      validateEmail(){ const v = DOM.email.value; const ok = Validator.email(v); UI.setError(DOM.email, DOM.emailError, ok || !v ? '' : 'Enter a valid email address'); return ok; },
-      setHasCscs(v){ State.data.hasCscs = v; UI.show(DOM.cscsBox, v==='yes'); if(v==='yes'){ DOM.brokerSelect.value=''; DOM.brokerError.textContent=''; } },
-      calculate(){
-        const qty = Number(DOM.qty.value) || 0;
-        const subtotal = qty * CONFIG.price;
-        const fees = qty ? CONFIG.feeFlat + (subtotal * CONFIG.feePct)/100 : 0;
-        DOM.subtotal.textContent = Utils.formatNaira(subtotal);
-        DOM.fees.textContent = Utils.formatNaira(fees);
-        DOM.total.textContent = Utils.formatNaira(subtotal + fees);
-        return { qty, subtotal, fees, total: subtotal + fees };
-      },
-      onUnitsInput(){ DOM.qtyError.textContent = Validator.units(DOM.qty.value); PublicOffer.calculate(); },
-      async resolveDividend(){
-        State.data.dividendConfirmed = false; UI.show(DOM.divOk, false);
-        if(DOM.divAcc.value.length !== 10 || !DOM.divBank.value){ UI.clearMessage(DOM.divMsg); return; }
-        UI.message(DOM.divMsg,'info','Resolving account…');
-        try { const d = await Api.resolveAccount(); DOM.divName.textContent = d.accountName; UI.clearMessage(DOM.divMsg); UI.show(DOM.divOk); }
-        catch(e){ UI.message(DOM.divMsg,'error','Could not resolve account.'); }
-      },
-      confirmDividend(ok){
-        if(ok){ State.data.dividendConfirmed = true; UI.message(DOM.divMsg,'ok','✓ Account confirmed. Dividends will be paid here.'); UI.show(DOM.divOk,false); }
-        else { DOM.divAcc.value=''; DOM.divBank.value=''; State.data.dividendConfirmed=false; UI.show(DOM.divOk,false); UI.clearMessage(DOM.divMsg); }
-      },
-      fail(msg, el){ UI.toast(msg); if(el){ el.focus(); el.scrollIntoView({block:'center', behavior:'smooth'}); } return false; },
-      updateSubmitState(){ DOM.submitBtn.disabled = document.querySelectorAll('[data-check].is-on').length < 2; },
-      goToStep(n){ State.data.step = n; [1,2,3].forEach(i=>UI.show(DOM.steps[i], i===n)); window.scrollTo(0,0); UI.renderStepper(DOM.stepper, ['Application','Summary','Payment'], n); },
-      buildSummary(){
-        const type = State.data.applicantType;
-        if(!type) return PublicOffer.fail('Select applicant type');
-        if(!State.data.verified) return PublicOffer.fail('Verify your identity first');
-        if(!PublicOffer.validatePhone()) return PublicOffer.fail('Enter a valid phone number', DOM.phone);
-        if(!PublicOffer.validateEmail()) return PublicOffer.fail('Enter a valid email', DOM.email);
-        if(type==='MINOR'){
-          if(!CONFIG.ninRegex.test(DOM.nin.value.replace(/\D/g,''))){ DOM.ninError.textContent='Enter a valid 11-digit NIN'; DOM.nin.classList.add('is-invalid'); return PublicOffer.fail('Enter a valid 11-digit NIN', DOM.nin); }
-          if(!State.data.ninValidated) return PublicOffer.fail('Validate your NIN first', DOM.nin);
-        }
-        if(type==='CORP'){
-          if(!DOM.rcNum.value.trim()) return PublicOffer.fail('Enter your RC Number', DOM.rcNum);
-          if(!DOM.rcDate.value) return PublicOffer.fail('Enter your RC Date', DOM.rcDate);
-          if(!DOM.tin.value.trim()) return PublicOffer.fail('Enter your TIN Number', DOM.tin);
-        }
-        if(State.data.hasCscs==='yes' && !DOM.brokerSelect.value){ DOM.brokerError.textContent='Select a stockbroker'; DOM.brokerSelect.classList.add('is-invalid'); return PublicOffer.fail('Select a stockbroker', DOM.brokerSelect); }
-        DOM.brokerError.textContent=''; DOM.brokerSelect.classList.remove('is-invalid');
-        const err = Validator.units(DOM.qty.value); if(err) return PublicOffer.fail(err, DOM.qty);
-        if(!State.data.dividendConfirmed) return PublicOffer.fail('Verify and confirm your dividend account', DOM.divAcc);
-        const calc = PublicOffer.calculate();
-        const bankName = DOM.divBank.selectedOptions[0].text;
-        State.data.reference = Utils.ref(); State.data.units = calc.qty; State.data.total = calc.total; State.data.bank = bankName; State.data.broker = DOM.brokerSelect.value;
-        const tl = type==='IND'?'Individual': type==='MINOR'?'Minor':'Corporate';
-        const rows = [['Applicant Type',tl],['Full Name',DOM.fullName.value],['Phone',DOM.phone.value],['Email',DOM.email.value]];
-        if(type!=='CORP') rows.push(['Date of Birth', DOM.dob.value]);
-        rows.push(['Address', DOM.address.value]);
-        rows.push(['BVN', DOM.bvn.value],['BVN First Name', DOM.bvnFirstName.value],['BVN Last Name', DOM.bvnLastName.value]);
-        if(type==='MINOR') rows.push(['NIN',DOM.nin.value],['NIN First Name',DOM.ninFirstName.value],['NIN Middle Name',DOM.ninMiddleName.value],['NIN Last Name',DOM.ninLastName.value],['NIN Date of Birth',DOM.ninDob.value]);
-        else if(type==='CORP') rows.push(['RC Number',DOM.rcNum.value.trim()],['RC Date',Utils.formatDate(DOM.rcDate.value)],['TIN Number',DOM.tin.value.trim()]);
-        rows.push(['Has CSCS Number', State.data.hasCscs==='yes'?'Yes':'No'],['Stockbroker', State.data.hasCscs==='yes'?DOM.brokerSelect.value:'—'],['Dividend Account', DOM.divAcc.value+' • '+bankName],['Dividend Account Name', DOM.divName.textContent],['Units Applied', calc.qty.toLocaleString()],['Unit Price', Utils.formatNaira(CONFIG.price)],['Subtotal', Utils.formatNaira(calc.subtotal)],['Fees & Charges', Utils.formatNaira(calc.fees)]);
-        State.data.summaryRows = rows;
-        DOM.reviewTable.innerHTML = rows.map(([k,v])=>`<tr><td>${Utils.escapeHtml(k)}</td><td>${Utils.escapeHtml(v)}</td></tr>`).join('') + `<tr class="is-total"><td>Total Payable</td><td>${Utils.formatNaira(calc.total)}</td></tr>`;
-        DOM.checkboxes().forEach(c=>c.classList.remove('is-on'));
-        PublicOffer.updateSubmitState(); PublicOffer.goToStep(2);
-      },
-      startPayment(){
-        DOM.payAmount.textContent = Utils.formatNaira(State.data.total);
-        DOM.payUnits.textContent = `${State.data.units.toLocaleString()} units • Ref ${State.data.reference}`;
-        const key = CONFIG.paystackKey;
-        const demo = typeof PaystackPop === 'undefined' || key.includes('REPLACE');
-        if(demo){ if(window.confirm('DEMO MODE: no Paystack public key set.\nSimulate a successful payment?')) PublicOffer.markPaid('DEMO'+Date.now()); return; }
-        PaystackPop.setup({
-          key, email: DOM.email.value, amount: Math.round(State.data.total*100), currency:'NGN', ref: State.data.reference,
-          metadata:{ custom_fields:[{display_name:'Applicant',variable_name:'applicant',value:DOM.fullName.value},{display_name:'Units',variable_name:'units',value:State.data.units}] },
-          callback: (r)=>PublicOffer.markPaid(r.reference),
-          onClose: ()=>UI.toast('Payment window closed')
-        }).openIframe();
-      },
-      markPaid(tx){ State.data.payment = { reference: State.data.reference, transactionRef: tx, date: new Date().toLocaleString('en-GB') }; State.clear(); location.hash = '#/receipt'; },
-      receipt: {
-        render(){
-          const c = DOM.receipt;
-          if(!State.data.payment){ c.innerHTML = '<p style="text-align:center;padding:40px">No payment found. <a href="#/apply" style="color:var(--blue);font-weight:700">Start a Public Offer</a></p>'; return; }
-          const get = (k)=> (State.data.summaryRows.find(r=>r[0]===k)||[,'—'])[1];
-          const row = (l,v)=>`<div class="c-receipt__row"><span>${Utils.escapeHtml(l)}</span><b>${Utils.escapeHtml(v)}</b></div>`;
-          const pay = State.data.payment, type = State.data.applicantType;
-          const extra = type==='MINOR'
-            ? `${row('NIN',get('NIN'))}${row('NIN First Name',get('NIN First Name'))}${row('NIN Middle Name',get('NIN Middle Name'))}${row('NIN Last Name',get('NIN Last Name'))}${row('NIN Date of Birth',get('NIN Date of Birth'))}`
-            : type==='CORP'?`${row('RC Number',get('RC Number'))}${row('RC Date',get('RC Date'))}${row('TIN Number',get('TIN Number'))}`:'';
-          c.innerHTML = `
-            <div class="c-receipt__top"><img src="images/jaiz.png" alt="Jaiz Bank" onerror="this.style.display='none'"><div class="c-receipt__meta"><b>PAYMENT RECEIPT</b><small>Jaiz Bank Plc Public Offer</small><small>Ref: ${Utils.escapeHtml(pay.reference)}</small></div></div>
-            <div class="c-receipt__band"><div><small>Total Paid</small><b>${Utils.formatNaira(State.data.total)}</b></div><span class="c-badge"><svg style="width:1em;height:1em;fill:currentColor"><use href="#i-check"/></svg> Payment Received</span></div>
-            <div class="c-receipt__grid">
-              <h4>Application</h4>${row('Applicant Type',get('Applicant Type'))}${row('Applicant',get('Full Name'))}${row('Email',get('Email'))}${row('Phone',get('Phone'))}${row('Date of Birth',get('Date of Birth'))}${row('Payment Date',pay.date)}
-              <h4>BVN Details</h4>${row('BVN',get('BVN'))}${row('BVN First Name',get('BVN First Name'))}${row('BVN Last Name',get('BVN Last Name'))}${extra}
-              <h4>Share Details</h4>${row('Units Applied',get('Units Applied'))}${row('Unit Price',Utils.formatNaira(CONFIG.price))}${row('Subtotal',get('Subtotal'))}${row('Fees & Charges',get('Fees & Charges'))}
-              <h4>Dividend Account</h4>${row('Account / Bank',get('Dividend Account'))}${row('Account Name',get('Dividend Account Name'))}
-              <h4>Capital Market</h4>${row('Has CSCS Number',get('Has CSCS Number'))}${row('Stockbroker',get('Stockbroker'))}${row('Paystack Txn',pay.transactionRef)}
-            </div>
-            <div class="c-receipt__note">This receipt confirms payment only. Acceptance and allotment are confirmed separately by the registrar / receiving agent.</div>
-            <div class="c-receipt__foot"><div><b>Jaiz Bank Plc</b> — With you for life<br>ipo@jaizbank.com</div><div style="text-align:right">Thank you for investing with Jaiz Bank Plc<br>Computer-generated receipt</div></div>`;
-        }
-      }
-    };
+/* ---- state ---- */
+const blank=()=>({holder:null,type:'',bvn:'',dob:'',bvnOk:false,bvnD:null,nin:'',ninOk:false,ninD:null,rc:'',rcDate:'',tin:'',phone:'',email:'',acc:'',bankCode:'',bankName:'',divOk:false,units:0,total:0,ref:'',payment:null});
+let R=blank(),step=1;
 
-    /* ================= RIGHTS ISSUE ================= */
-    const Rights = {
-      init(){
-        if(DOM.offerPrice) DOM.offerPrice.textContent = Utils.formatNaira(CONFIG.rights.price);
-        if(DOM.offerMultiples) DOM.offerMultiples.textContent = CONFIG.rights.multiples;
-        if(DOM.offerQualDate) DOM.offerQualDate.textContent = Utils.formatDate(CONFIG.rights.qualificationDate);
-        if(DOM.rMultNote) DOM.rMultNote.textContent = CONFIG.rights.multiples;
-        Rights.goToStep(1);
-      },
+function go(n){step=n;[1,2,3,4,5].forEach(i=>show('r'+i,i===n));window.scrollTo(0,0);
+ const L=['Search','Details','Summary','Payment'];
+ $('stepper').innerHTML=L.map((l,i)=>{const k=i+1,c=k===n?'on':k<n?'done':'';return`<div class="st ${c}"><b>${k<n?'✓':k}</b><span>${l}</span></div>`}).join('<div class="ln"></div>');
+ show('stepper',n<5)}
 
-      async search(){
-        const registrationNumber = DOM.rSearchReg.value.trim();
-        if(!registrationNumber){
-          UI.message(DOM.rSearchMsg, 'error', 'Enter your Registrar Account Number.');
-          return;
-        }
-        UI.message(DOM.rSearchMsg, 'info', 'Searching the rights register…');
-        try {
-          const holders = await Api.searchRights({ registrationNumber });
-          if(!holders.length){
-            UI.message(DOM.rSearchMsg, 'error', 'No rights holder found for this Registrar Account. Check the number or contact the registrar.');
-            return;
-          }
-          State.rights.holder = holders[0];
-          UI.clearMessage(DOM.rSearchMsg);
-          Rights.renderHolderCard(State.rights.holder);
-          Rights.goToStep(2);
-        } catch(e){
-          UI.message(DOM.rSearchMsg, 'error', 'Search failed. Please try again.');
-        }
-      },
+function hint(){const d=detect($('q').value),h=$('hint'),t=$('hintT');
+ h.className='hint';
+ if(d.t==='empty'){t.textContent='Enter your Registrar Account Number or CHN.';return}
+ if(d.t==='rin'){h.classList.add('rin');t.innerHTML=`Detected: <b>Registrar Account Number</b> · ${E(d.v)}`;return}
+ if(d.t==='chn'){h.classList.add('chn');t.innerHTML=`Detected: <b>CHN Number</b> · ${E(d.v)}`;return}
+ h.classList.add('bad');t.textContent='Unrecognised format. Use digits (1142014) or CHN (C1261450OR).'}
 
-      renderHolderCard(h){
-        DOM.rHolderCard.innerHTML = `
-          <div class="c-holder" style="margin-top:0">
-            <div class="c-holder__top">
-              <div>
-                <div class="c-holder__name">${Utils.escapeHtml(Utils.normalizeName(h.fullName))}</div>
-                <div class="c-holder__acc">RIN (Registrar Account): ${Utils.escapeHtml(h.registrarAccount)}${h.chnNumber ? ' · CHN: ' + Utils.escapeHtml(h.chnNumber) : ''}</div>
-              </div>
-              <span class="c-holder__pill">Qualified: ${Utils.escapeHtml(Utils.formatDate(h.qualificationDate))}</span>
-            </div>
-            <div class="c-holder__grid">
-              <div class="c-holder__stat"><small>Qualified Units</small><b>${Number(h.qualifiedUnits).toLocaleString()}</b></div>
-              <div class="c-holder__stat"><small>Right Due</small><b>${Number(h.rightDue).toLocaleString()}</b></div>
-              <div class="c-holder__stat"><small>Amount</small><b>${Utils.formatNaira(h.amount)}</b></div>
-              <div class="c-holder__stat"><small>Offer Price / Unit</small><b>${Utils.formatNaira(CONFIG.rights.price)}</b></div>
-            </div>
-            <div class="c-holder__meta">${Utils.escapeHtml(h.address || '')}${h.phoneNumber ? ' · ' + Utils.escapeHtml(h.phoneNumber) : ''}</div>
-          </div>
-        `;
-        if(h.emailAddress){
-          DOM.rEmail.value = h.emailAddress;
-          State.rights.email = h.emailAddress;
-        }
-        if(h.phoneNumber){
-          DOM.rPhone.value = String(h.phoneNumber).replace(/^234/, '0');
-          State.rights.phone = DOM.rPhone.value;
-        }
-      },
+async function search(){
+ const d=detect($('q').value);
+ if(d.t==='empty'||d.t==='bad'){msg('qMsg','error','Enter a valid Registrar Account Number or CHN.');return}
+ msg('qMsg','info','Searching the rights register…');
+ try{const r=await API.search(d.t,d.v);
+  if(!r.length){msg('qMsg','error','No rights holder found. Check your details or contact the registrar.');return}
+  clr('qMsg');reset();R.holder=r[0];renderHolder();go(2)}
+ catch(e){msg('qMsg','error','Search failed. Please try again.')}}
 
-      async verify(){
-        const bvn = DOM.rBvn.value.replace(/\D/g,'');
-        const dob = DOM.rDob.value;
-        DOM.rBvn.value = bvn;
-        if(bvn.length !== 11){ UI.message(DOM.rVerifyMsg,'error','Enter a valid 11-digit BVN.'); return; }
-        if(!dob){ UI.message(DOM.rVerifyMsg,'error','Enter your Date of Birth.'); return; }
-        UI.message(DOM.rVerifyMsg,'info','Verifying with BVN…');
-        try {
-          const r = await Api.verifyIdentity(bvn, dob, 'IND');
-          State.rights.bvnVerified = true;
-          State.rights.bvn = bvn;
-          State.rights.dob = dob;
-          State.rights.bvnDetails = r;
-          DOM.rBvnVal.value = r.bvn;
-          DOM.rBvnFn.value = r.bvnFirstName;
-          DOM.rBvnLn.value = r.bvnLastName;
-          DOM.rFullName.value = r.fullName;
-          UI.show(DOM.rBvnDetailsWrap, true);
-          UI.show(DOM.rContactSection, true);
-          UI.show(DOM.rDividendSection, true);
-          UI.message(DOM.rVerifyMsg, 'ok', '✓ BVN verified. Complete the remaining details.');
-        } catch(e){
-          State.rights.bvnVerified = false;
-          UI.show(DOM.rBvnDetailsWrap, false);
-          UI.show(DOM.rContactSection, false);
-          UI.show(DOM.rDividendSection, false);
-          UI.message(DOM.rVerifyMsg,'error','BVN verification failed.');
-        }
-      },
+function reset(){
+ R=blank();
+ $('types').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+ hideAll(['verS','bvnWrap','ninWrap','ninDet','rcWrap','conS','divS','unS','dOk']);
+ ['bvn','dob','nin','rcNum','rcDate','tin','ph','em','dA','units'].forEach(i=>{$(i).value='';$(i).classList.remove('bad')});
+ $('dB').value='';$('nin').removeAttribute('readonly');$('dob').classList.remove('is-hidden');$('vRow').style.gridTemplateColumns='';
+ ['vMsg','ninMsg','dM'].forEach(clr);
+ ['ninE','phE','emE','dAE','dBE','unE'].forEach(i=>$(i).textContent='');
+ $('cDue').textContent='—';$('cPrice').textContent='—';$('cSel').textContent='0';$('cTot').textContent=N(0);$('revBtn').disabled=true}
 
-      validateDetails(){
-        let ok = true;
-        const phone = DOM.rPhone.value.trim();
-        if(!Validator.phone(phone)){ UI.setError(DOM.rPhone, DOM.rPhoneE, 'Enter a valid Nigerian phone number'); ok = false; } else UI.setError(DOM.rPhone, DOM.rPhoneE, '');
-        const email = DOM.rEmail.value.trim();
-        if(!Validator.email(email)){ UI.setError(DOM.rEmail, DOM.rEmailE, 'Enter a valid email'); ok = false; } else UI.setError(DOM.rEmail, DOM.rEmailE, '');
-        const divAcc = DOM.rDivAcc.value.replace(/\D/g,''); DOM.rDivAcc.value = divAcc;
-        if(divAcc.length !== 10){ UI.setError(DOM.rDivAcc, DOM.rDivE, 'Enter a 10-digit account number'); ok = false; } else UI.setError(DOM.rDivAcc, DOM.rDivE, '');
-        const divBank = DOM.rDivBankCode.value;
-        if(!divBank){ UI.setError(DOM.rDivBankCode, DOM.rDivBankE, 'Select dividend bank'); ok = false; } else UI.setError(DOM.rDivBankCode, DOM.rDivBankE, '');
-        if(!ok) return false;
-        State.rights.phone = phone;
-        State.rights.email = email;
-        State.rights.divAcc = divAcc;
-        State.rights.divBankCode = divBank;
-        State.rights.divBankName = DOM.rDivBankCode.selectedOptions[0].text;
-        return true;
-      },
+function renderHolder(){const h=R.holder;
+ $('holder').innerHTML=`<div class="hold"><div class="hold-top"><div><div class="hold-n">${E(h.fullName)}</div>
+ <div class="hold-a">RIN: ${E(h.rin)}${h.chn?' · CHN: '+E(h.chn):''}</div></div><span class="pill">Qualified: ${E(fd(CFG.qual))}</span></div>
+ <div class="hg"><div class="hs"><small>Qualified Units</small><b>${h.qualified.toLocaleString()}</b></div>
+ <div class="hs"><small>Right Due</small><b>${h.due.toLocaleString()}</b></div>
+ <div class="hs"><small>Amount</small><b>${N(h.amount)}</b></div>
+ <div class="hs"><small>Offer Price / Unit</small><b>${N(CFG.price)}</b></div></div>
+ <div class="meta">${E(h.addr)}${h.phone?' · '+E(h.phone):''}</div></div>`;
+ if(h.email)$('em').value=h.email;
+ if(h.phone)$('ph').value=String(h.phone).replace(/^234/,'0')}
 
-      toUnits(){
-        if(!State.rights.bvnVerified){ UI.toast('Verify your BVN first'); return; }
-        if(!Rights.validateDetails()){ UI.toast('Complete the required details'); return; }
-        const h = State.rights.holder;
-        DOM.rRightDue.textContent = Number(h.rightDue).toLocaleString();
-        DOM.rPrice.textContent = Utils.formatNaira(CONFIG.rights.price);
-        DOM.rUnits.value = h.rightDue;
-        DOM.rUnits.max = h.rightDue;
-        DOM.rUnits.step = CONFIG.rights.multiples;
-        Rights.recalcUnits();
-        Rights.goToStep(3);
-      },
+function setType(v){
+ const corp=v==='CORP';
+ R.type=v;R.bvnOk=false;R.ninOk=false;R.ninD=null;
+ show('verS');hideAll(['bvnWrap','ninWrap','ninDet','rcWrap','conS','divS','unS']);
+ ['bvn','dob','nin'].forEach(i=>$(i).value='');$('nin').removeAttribute('readonly');$('ninE').textContent='';
+ clr('vMsg');clr('ninMsg');
+ $('dob').classList.toggle('is-hidden',corp);
+ $('vRow').style.gridTemplateColumns=corp?'1fr auto':'';
+ $('vTitle').textContent=corp?'Verify with BVN':v==='MINOR'?'Verify Guardian with BVN & Date of Birth':'Verify with BVN & Date of Birth';
+ $('bvn').placeholder=v==='MINOR'?'11-digit Guardian BVN':corp?'11-digit BVN (Corporate)':'11-digit BVN';
+ $('nameLbl').textContent=corp?'Company Name (from BVN)':v==='MINOR'?'Guardian Full Name (from BVN)':'Full Name (from BVN)'}
 
-      recalcUnits(){
-        const h = State.rights.holder; if(!h) return;
-        const raw = DOM.rUnits.value.trim();
-        const units = Number(raw) || 0;
-        const errs = [];
-        if(!raw) errs.push('Enter units to take up');
-        else if(units <= 0) errs.push('Units must be greater than zero');
-        else if(units > h.rightDue) errs.push(`Cannot exceed your right due of ${Number(h.rightDue).toLocaleString()} units`);
-        else if(units % CONFIG.rights.multiples !== 0) errs.push(`Units must be in multiples of ${CONFIG.rights.multiples}`);
-        UI.setError(DOM.rUnits, DOM.rUnitsErr, errs[0] || '');
-        DOM.rUnitsSel.textContent = units.toLocaleString();
-        State.rights.units = errs.length ? 0 : units;
-        State.rights.total = errs.length ? 0 : units * CONFIG.rights.price;
-        DOM.rTotal.textContent = Utils.formatNaira(State.rights.total);
-        DOM.rReviewBtn.disabled = !(State.rights.units > 0 && !DOM.rUnitsErr.textContent);
-      },
+async function verify(){
+ const bvn=$('bvn').value.replace(/\D/g,''),dob=$('dob').value,t=R.type;
+ if(!t){msg('vMsg','error','Select an applicant type first.');return}
+ if(bvn.length!==11){msg('vMsg','error','Enter a valid 11-digit BVN.');return}
+ if(t!=='CORP'&&!dob){msg('vMsg','error','Enter the Date of Birth.');return}
+ msg('vMsg','info','Verifying with BVN…');
+ try{const r=await API.bvn(bvn,dob,t);
+  Object.assign(R,{bvnOk:true,bvn,dob,bvnD:r});
+  $('bvnV').value=r.bvn;$('bvnF').value=r.first;$('bvnL').value=r.last;$('fullName').value=r.name;
+  show('bvnWrap');show('ninWrap',t==='MINOR');show('ninDet',false);show('rcWrap',t==='CORP');
+  ['conS','divS','unS'].forEach(i=>show(i));
+  unitsMeta();
+  msg('vMsg','ok','✓ BVN verified. Complete the remaining details.')}
+ catch(e){R.bvnOk=false;hideAll(['bvnWrap','ninWrap','ninDet','rcWrap','conS','divS','unS']);msg('vMsg','error','BVN verification failed.')}}
 
-      buildSummary(){
-        if(DOM.rReviewBtn.disabled) return;
-        const h = State.rights.holder;
-        State.rights.reference = Utils.rref();
-        State.rights.summaryRows = [
-          ['Holder Name', Utils.normalizeName(h.fullName)],
-          ['RIN (Registrar Account)', h.registrarAccount],
-          ['CHN', h.chnNumber || '—'],
-          ['Qualification Date', Utils.formatDate(h.qualificationDate)],
-          ['Qualified Units', Number(h.qualifiedUnits).toLocaleString()],
-          ['Right Due', Number(h.rightDue).toLocaleString()],
-          ['Units Taken Up', Number(State.rights.units).toLocaleString()],
-          ['Price per Unit', Utils.formatNaira(CONFIG.rights.price)],
-          ['Total Payable', Utils.formatNaira(State.rights.total)],
-          ['BVN', State.rights.bvnDetails?.bvn || State.rights.bvn],
-          ['Phone', State.rights.phone],
-          ['Email', State.rights.email],
-          ['Dividend Account', State.rights.divAcc + ' • ' + State.rights.divBankName + ' (' + State.rights.divBankCode + ')']
-        ];
-        DOM.rSummaryTable.innerHTML = State.rights.summaryRows.map(([k,v])=>`<tr><td>${Utils.escapeHtml(k)}</td><td>${Utils.escapeHtml(v)}</td></tr>`).join('') +
-          `<tr class="is-total"><td>Total Payable</td><td>${Utils.formatNaira(State.rights.total)}</td></tr>`;
-        document.querySelectorAll('[data-rcheck]').forEach(c => c.classList.remove('is-on'));
-        DOM.rSubmitBtn.disabled = true;
-        Rights.goToStep(4);
-      },
+async function validateNin(){
+ const n=$('nin').value.replace(/\D/g,'');$('nin').value=n;
+ if(!CFG.nin.test(n)){err('nin','ninE','Enter a valid 11-digit NIN');R.ninOk=false;show('ninDet',false);return}
+ err('nin','ninE','');msg('ninMsg','info','Validating NIN…');
+ try{const r=await API.nin(n);Object.assign(R,{ninOk:true,nin:n,ninD:r});
+  $('nF').value=r.first;$('nM').value=r.middle;$('nL').value=r.last;$('nD').value=r.dob;
+  show('ninDet');$('nin').setAttribute('readonly','readonly');msg('ninMsg','ok','✓ NIN validated successfully.')}
+ catch(e){R.ninOk=false;show('ninDet',false);msg('ninMsg','error','NIN validation failed.')}}
 
-      updateSubmit(){
-        const ok = document.querySelectorAll('[data-rcheck].is-on').length === 2;
-        DOM.rSubmitBtn.disabled = !(ok && State.rights.units > 0);
-      },
+async function resolveDiv(){
+ R.divOk=false;show('dOk',false);recalc();
+ const a=$('dA').value.replace(/\D/g,''),b=$('dB').value;
+ if(a.length!==10||!b){clr('dM');return}
+ msg('dM','info','Resolving account…');
+ try{const d=await API.account();$('dN').textContent=d.name;clr('dM');show('dOk')}
+ catch(e){msg('dM','error','Could not resolve account.')}}
 
-      buildValidateSubscriptionPayload(){
-        const h = State.rights.holder;
-        return {
-          equityOfferingId: CONFIG.rights.equityOfferingId,
-          numberOfShares: State.rights.units,
-          rightDue: Number(h.rightDue),
-          qualifiedUnits: Number(h.qualifiedUnits),
-          investor: {
-            fullName: Utils.normalizeName(h.fullName),
-            bvn: State.rights.bvn,
-            email: State.rights.email,
-            phone: State.rights.phone,
-            chnNumber: h.chnNumber || null,
-            registrarAccount: h.registrarAccount
-          },
-          bankInformation: {
-            dividendAccountNumber: State.rights.divAcc,
-            dividendBankCode: State.rights.divBankCode
-          },
-          brokerageInformation: {
-            rin: h.registrarAccount
-          },
-          amount: State.rights.total,
-          price: CONFIG.rights.price,
-          reference: State.rights.reference
-        };
-      },
+function confirmDiv(ok){
+ if(ok){R.divOk=true;R.acc=$('dA').value.replace(/\D/g,'');R.bankCode=$('dB').value;R.bankName=$('dB').selectedOptions[0].text;
+  msg('dM','ok','✓ Account confirmed. Dividends will be paid here.');show('dOk',false)}
+ else{$('dA').value='';$('dB').value='';R.divOk=false;show('dOk',false);clr('dM')}
+ recalc()}
 
-      goToPayment(){
-        if(DOM.rSubmitBtn.disabled) return;
-        DOM.rPayAmount.textContent = Utils.formatNaira(State.rights.total);
-        DOM.rPayUnits.textContent = `${State.rights.units.toLocaleString()} units • Ref ${State.rights.reference}`;
-        Rights.goToStep(5);
-      },
+function unitsMeta(){const h=R.holder;if(!h)return;
+ $('cDue').textContent=h.due.toLocaleString();$('cPrice').textContent=N(CFG.price);
+ $('units').max=h.due;$('units').step=CFG.mult;
+ if(!$('units').value){const m=Math.floor(h.due/CFG.mult)*CFG.mult;$('units').value=m>0?m:''}
+ recalc()}
 
-      startPayment(){
-        const key = CONFIG.paystackKey;
-        const demo = typeof PaystackPop === 'undefined' || key.includes('REPLACE');
-        if(demo){ if(window.confirm('DEMO MODE: no Paystack public key set.\nSimulate a successful payment?')) Rights.markPaid('DEMO' + Date.now()); return; }
-        PaystackPop.setup({
-          key,
-          email: State.rights.email,
-          amount: Math.round(State.rights.total * 100),
-          currency: 'NGN',
-          ref: State.rights.reference,
-          metadata: { custom_fields: [
-            { display_name: 'Rights Holder', variable_name: 'holder', value: Utils.normalizeName(State.rights.holder.fullName) },
-            { display_name: 'RIN', variable_name: 'rin', value: State.rights.holder.registrarAccount },
-            { display_name: 'Units Taken Up', variable_name: 'units', value: State.rights.units }
-          ]},
-          callback: (r)=>Rights.markPaid(r.reference),
-          onClose: ()=>UI.toast('Payment window closed')
-        }).openIframe();
-      },
+function recalc(){const h=R.holder;if(!h)return;
+ const raw=$('units').value.trim(),u=Number(raw)||0;let e='';
+ if(!raw)e='Enter units to take up';
+ else if(u<=0)e='Units must be greater than zero';
+ else if(u>h.due)e=`Cannot exceed your right due of ${h.due.toLocaleString()} units`;
+ else if(u%CFG.mult)e=`Units must be in multiples of ${CFG.mult}`;
+ err('units','unE',e);
+ $('cSel').textContent=u.toLocaleString();
+ R.units=e?0:u;R.total=e?0:u*CFG.price;
+ $('cTot').textContent=N(R.total);
+ $('revBtn').disabled=!(R.units>0&&!e&&R.divOk)}
 
-      async markPaid(tx){
-        const payload = Rights.buildValidateSubscriptionPayload();
-        payload.paymentReference = tx;
-        try {
-          const res = await Api.validateSubscription(payload);
-          if(!res || (res.responseCode && res.responseCode !== '00')){
-            UI.toast('Subscription validation failed. Please contact support.');
-            return;
-          }
-        } catch(e){ /* demo continues */ }
-        State.rights.payment = {
-          reference: State.rights.reference,
-          transactionRef: tx,
-          date: new Date().toLocaleString('en-GB')
-        };
-        location.hash = '#/rights-receipt';
-      },
+function validate(){
+ let ok=true;
+ if(R.type==='MINOR'){
+  if(!CFG.nin.test($('nin').value.replace(/\D/g,''))){err('nin','ninE','Enter a valid 11-digit NIN');ok=false}
+  else if(!R.ninOk){err('nin','ninE',"Validate the minor's NIN");ok=false}
+  else err('nin','ninE','')}
+ if(R.type==='CORP'){
+  [['rcNum','RC Number'],['rcDate','RC Date'],['tin','TIN Number']].forEach(([i,l])=>{
+   const bad=!$(i).value.trim();$(i).classList.toggle('bad',bad);if(bad){ok=false;toast('Enter your '+l)}})}
+ const ph=$('ph').value.trim().replace(/\s/g,'');
+ if(!CFG.phone.test(ph)){err('ph','phE','Enter a valid Nigerian phone number');ok=false}else err('ph','phE','');
+ const em=$('em').value.trim();
+ if(!CFG.email.test(em)){err('em','emE','Enter a valid email');ok=false}else err('em','emE','');
+ if($('dA').value.replace(/\D/g,'').length!==10){err('dA','dAE','Enter a 10-digit account number');ok=false}else err('dA','dAE','');
+ if(!$('dB').value){err('dB','dBE','Select dividend bank');ok=false}else err('dB','dBE','');
+ if(!R.divOk){toast('Verify and confirm your dividend account');ok=false}
+ if(!ok)return false;
+ R.phone=ph;R.email=em;
+ if(R.type==='CORP'){R.rc=$('rcNum').value.trim();R.rcDate=$('rcDate').value;R.tin=$('tin').value.trim()}
+ return true}
 
-      goToStep(n){
-        State.rights.step = n;
-        [1,2,3,4,5].forEach(i => UI.show(DOM.rSteps[i], i === n));
-        window.scrollTo(0, 0);
-        UI.renderStepper(DOM.rStepper, ['Search','Details','Units','Summary','Payment'], n);
-      },
+function review(){
+ if(!R.type){toast('Select an applicant type');return}
+ if(!R.bvnOk){toast('Verify your BVN first');return}
+ if(!validate())return;
+ unitsMeta();if($('revBtn').disabled)return;
+ const h=R.holder,t=R.type,n=R.ninD||{};
+ R.ref='JZRGT'+Date.now().toString().slice(-9);
+ const rows=[['Applicant Type',typeLbl(t)],['Holder Name (Register)',h.fullName],['RIN (Registrar Account)',h.rin],['CHN',h.chn||'—'],
+  ['Qualification Date',fd(CFG.qual)],['Qualified Units',h.qualified.toLocaleString()],['Right Due',h.due.toLocaleString()],
+  ['Units Taken Up',R.units.toLocaleString()],['Price per Unit',N(CFG.price)],
+  [t==='CORP'?'Company Name (BVN)':t==='MINOR'?'Guardian Name (BVN)':'Name (BVN)',$('fullName').value],['BVN',R.bvnD.bvn]];
+ if(t!=='CORP')rows.push([t==='MINOR'?'Guardian Date of Birth':'Date of Birth',fd(R.dob)]);
+ if(t==='MINOR')rows.push(['Minor NIN',R.nin],['NIN First Name',n.first],['NIN Middle Name',n.middle],['NIN Last Name',n.last],['NIN Date of Birth',n.dob]);
+ if(t==='CORP')rows.push(['RC Number',R.rc],['RC Date',fd(R.rcDate)],['TIN Number',R.tin]);
+ rows.push(['Phone',R.phone],['Email',R.email],['Dividend Account',`${R.acc} • ${R.bankName} (${R.bankCode})`],['Dividend Account Name',$('dN').textContent]);
+ $('rv').innerHTML=rows.map(([k,v])=>`<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join('')+`<tr class="tot"><td>Total Payable</td><td>${N(R.total)}</td></tr>`;
+ document.querySelectorAll('[data-chk]').forEach(c=>c.classList.remove('on'));
+ $('subBtn').disabled=true;go(3)}
 
-      receipt: {
-        render(){
-          const c = DOM.rightsReceipt;
-          if(!State.rights.payment){ c.innerHTML = '<p style="text-align:center;padding:40px">No payment found. <a href="#/rights" style="color:var(--blue);font-weight:700">Start a rights application</a></p>'; return; }
-          const h = State.rights.holder;
-          const pay = State.rights.payment;
-          const row = (l,v)=>`<div class="c-receipt__row"><span>${Utils.escapeHtml(l)}</span><b>${Utils.escapeHtml(v)}</b></div>`;
-          c.innerHTML = `
-            <div class="c-receipt__top"><img src="images/jaiz.png" alt="Jaiz Bank" onerror="this.style.display='none'"><div class="c-receipt__meta"><b>RIGHTS SUBSCRIPTION RECEIPT</b><small>Jaiz Bank Plc Rights Issue</small><small>Ref: ${Utils.escapeHtml(pay.reference)}</small></div></div>
-            <div class="c-receipt__band"><div><small>Total Paid</small><b>${Utils.formatNaira(State.rights.total)}</b></div><span class="c-badge"><svg style="width:1em;height:1em;fill:currentColor"><use href="#i-check"/></svg> Payment Received</span></div>
-            <div class="c-receipt__grid">
-              <h4>Holder</h4>${row('Holder Name', Utils.normalizeName(h.fullName))}${row('RIN', h.registrarAccount)}${row('CHN', h.chnNumber || '—')}${row('Qualification Date', Utils.formatDate(h.qualificationDate))}
-              <h4>Investor</h4>${row('BVN', State.rights.bvnDetails?.bvn || State.rights.bvn)}${row('Phone', State.rights.phone)}${row('Email', State.rights.email)}
-              <h4>Dividend Account</h4>${row('Account', State.rights.divAcc + ' • ' + State.rights.divBankName)}
-              <h4>Subscription</h4>${row('Qualified Units', Number(h.qualifiedUnits).toLocaleString())}${row('Right Due', Number(h.rightDue).toLocaleString())}${row('Units Taken Up', Number(State.rights.units).toLocaleString())}${row('Price per Unit', Utils.formatNaira(CONFIG.rights.price))}${row('Total Paid', Utils.formatNaira(State.rights.total))}
-              <h4>Payment</h4>${row('Payment Date', pay.date)}${row('Paystack Txn', pay.transactionRef)}${row('Ref', pay.reference)}
-            </div>
-            <div class="c-receipt__note">This receipt confirms payment for your rights subscription. Acceptance and allotment are confirmed separately by the registrar / receiving agent.</div>
-            <div class="c-receipt__foot"><div><b>Jaiz Bank Plc</b> — With you for life<br>rights@jaizbank.com</div><div style="text-align:right">Thank you for investing with Jaiz Bank Plc<br>Computer-generated receipt</div></div>`;
-        }
-      }
-    };
+function toPay(){if($('subBtn').disabled)return;
+ $('pAmt').textContent=N(R.total);$('pUnits').textContent=`${R.units.toLocaleString()} units • Ref ${R.ref}`;go(4)}
 
-    /* ================= EVENTS ================= */
-    const Events = {
-      init(){
-        document.querySelectorAll('[data-scroll]').forEach(el => el.addEventListener('click', (e)=>{ e.preventDefault(); const t = document.getElementById(el.dataset.scroll); if(t) t.scrollIntoView({behavior:'smooth',block:'center'}); }));
-        document.querySelectorAll('[data-faq]').forEach(btn => btn.addEventListener('click', ()=>btn.parentElement.classList.toggle('is-open')));
+function payload(tx){const h=R.holder,t=R.type;
+ return{equityOfferingId:CFG.offerId,applicantType:t,numberOfShares:R.units,rightDue:h.due,qualifiedUnits:h.qualified,
+  investor:{fullName:h.fullName,bvn:R.bvn,dateOfBirth:t==='CORP'?null:R.dob,email:R.email,phone:R.phone,chnNumber:h.chn||null,registrarAccount:h.rin,
+   nin:t==='MINOR'?R.nin:null,rcNumber:t==='CORP'?R.rc:null,rcDate:t==='CORP'?R.rcDate:null,tin:t==='CORP'?R.tin:null},
+  bankInformation:{dividendAccountNumber:R.acc,dividendBankCode:R.bankCode},brokerageInformation:{rin:h.rin},
+  amount:R.total,price:CFG.price,reference:R.ref,paymentReference:tx}}
 
-        document.body.addEventListener('click', (e)=>{
-          const t = e.target.closest('[data-action]'); if(!t) return;
-          switch(t.dataset.action){
-            case 'resume': location.hash = '#/apply'; UI.toast('Pick up where you left off'); break;
-            case 'verify': PublicOffer.verify(); break;
-            case 'validate-nin': PublicOffer.validateNin(); break;
-            case 'confirm-div-yes': PublicOffer.confirmDividend(true); break;
-            case 'confirm-div-no': PublicOffer.confirmDividend(false); break;
-            case 'to-summary': PublicOffer.buildSummary(); break;
-            case 'back-to-edit': PublicOffer.goToStep(1); break;
-            case 'to-payment': PublicOffer.goToStep(3); break;
-            case 'back-to-summary': PublicOffer.goToStep(2); break;
-            case 'pay': PublicOffer.startPayment(); break;
-            case 'print': window.print(); break;
-            case 'rights-search': Rights.search(); break;
-            case 'rights-verify': Rights.verify(); break;
-            case 'rights-back-search': Rights.goToStep(1); break;
-            case 'rights-to-units': Rights.toUnits(); break;
-            case 'rights-back-investor': Rights.goToStep(2); break;
-            case 'rights-review': Rights.buildSummary(); break;
-            case 'rights-back-units': Rights.goToStep(3); break;
-            case 'rights-to-payment': Rights.goToPayment(); break;
-            case 'rights-back-summary': Rights.goToStep(4); break;
-            case 'rights-pay': Rights.startPayment(); break;
-          }
-        });
+function pay(){
+ if(typeof PaystackPop==='undefined'){if(confirm('DEMO MODE: Paystack not loaded.\nSimulate a successful payment?'))paid('DEMO'+Date.now());return}
+ PaystackPop.setup({key:CFG.key,email:R.email,amount:Math.round(R.total*100),currency:'NGN',ref:R.ref,
+  metadata:{custom_fields:[{display_name:'Applicant Type',variable_name:'applicant_type',value:typeLbl(R.type)},
+   {display_name:'RIN',variable_name:'rin',value:R.holder.rin},{display_name:'Units',variable_name:'units',value:R.units}]},
+  callback:r=>paid(r.reference),onClose:()=>toast('Payment window closed')}).openIframe()}
 
-        document.querySelectorAll('[data-check]').forEach(chk => chk.addEventListener('click', ()=>{ chk.classList.toggle('is-on'); PublicOffer.updateSubmitState(); }));
-        document.querySelectorAll('[data-rcheck]').forEach(chk => chk.addEventListener('click', ()=>{ chk.classList.toggle('is-on'); Rights.updateSubmit(); }));
+async function paid(tx){
+ try{const r=await API.subscribe(payload(tx));
+  if(!r||(r.responseCode&&r.responseCode!=='00')){toast('Subscription validation failed. Please contact support.');return}}catch(e){}
+ R.payment={tx,date:new Date().toLocaleString('en-GB')};receipt();go(5)}
 
-        UI.pickOption(DOM.typeOptions, (v)=>PublicOffer.setApplicantType(v));
-        UI.pickOption(DOM.cscsOptions, (v)=>PublicOffer.setHasCscs(v));
+function receipt(){
+ const h=R.holder,t=R.type,p=R.payment,n=R.ninD||{};
+ const row=(l,v)=>`<div class="rr"><span>${E(l)}</span><b>${E(v)}</b></div>`;
+ const idn=row('Applicant Type',typeLbl(t))+row(t==='CORP'?'Company Name':t==='MINOR'?'Guardian Name':'Name (BVN)',$('fullName').value)+row('BVN',R.bvnD.bvn)
+  +(t!=='CORP'?row(t==='MINOR'?'Guardian DOB':'Date of Birth',fd(R.dob)):'')
+  +(t==='MINOR'?row('Minor NIN',R.nin)+row('NIN First Name',n.first)+row('NIN Middle Name',n.middle)+row('NIN Last Name',n.last)+row('NIN Date of Birth',n.dob):'')
+  +(t==='CORP'?row('RC Number',R.rc)+row('RC Date',fd(R.rcDate))+row('TIN Number',R.tin):'')
+  +row('Phone',R.phone)+row('Email',R.email);
+ $('rcp').innerHTML=`
+ <div class="rc-top"><span class="brand"><img src="images/jaiz.png" alt="" onerror="this.style.display='none'">Jaiz Bank Plc</span><div><b>RIGHTS SUBSCRIPTION RECEIPT</b><small>Jaiz Bank Plc Rights Issue</small><small>Ref: ${E(R.ref)}</small></div></div>
+ <div class="rc-band"><div><small>Total Paid</small><b>${N(R.total)}</b></div><span class="badge">✓ Payment Received</span></div>
+ <div class="rc-grid">
+  <h4>Holder</h4>${row('Holder Name',h.fullName)}${row('RIN',h.rin)}${row('CHN',h.chn||'—')}${row('Qualification Date',fd(CFG.qual))}
+  <h4>Applicant</h4>${idn}
+  <h4>Dividend Account</h4>${row('Account',R.acc+' • '+R.bankName)}${row('Account Name',$('dN').textContent)}
+  <h4>Subscription</h4>${row('Qualified Units',h.qualified.toLocaleString())}${row('Right Due',h.due.toLocaleString())}${row('Units Taken Up',R.units.toLocaleString())}${row('Price per Unit',N(CFG.price))}${row('Total Paid',N(R.total))}
+  <h4>Payment</h4>${row('Payment Date',p.date)}${row('Paystack Txn',p.tx)}${row('Ref',R.ref)}
+ </div>
+ <div class="rc-note">This receipt confirms payment for your rights subscription. Acceptance and allotment are confirmed separately by the registrar / receiving agent.</div>
+ <div class="rc-foot"><div><b>Jaiz Bank Plc</b> — With you for life<br>rights@jaizbank.com</div><div style="text-align:right">Thank you for investing with Jaiz Bank Plc<br>Computer-generated receipt</div></div>`}
 
-        DOM.verifyId.addEventListener('input', (e)=>{ e.target.value = e.target.value.replace(/\D/g,''); });
-        DOM.divAcc.addEventListener('input', (e)=>{ e.target.value = e.target.value.replace(/\D/g,''); PublicOffer.resolveDividend(); });
-        DOM.nin.addEventListener('input', (e)=>{ e.target.value = e.target.value.replace(/\D/g,''); if(State.data.ninValidated){ State.data.ninValidated=false; DOM.nin.removeAttribute('readonly'); UI.show(DOM.ninDetailsWrap,false); UI.clearMessage(DOM.ninMsg); } });
-        DOM.verifyDob.max = new Date().toISOString().slice(0,10);
-        DOM.rcDate.max = new Date().toISOString().slice(0,10);
-        UI.fillBanks(DOM.divBank);
-        DOM.divBank.addEventListener('change', ()=>PublicOffer.resolveDividend());
-        UI.fillBrokers(DOM.brokerSelect);
-        DOM.phone.addEventListener('input', ()=>PublicOffer.validatePhone());
-        DOM.email.addEventListener('input', ()=>PublicOffer.validateEmail());
-        DOM.qty.addEventListener('input', ()=>PublicOffer.onUnitsInput());
+/* ---- events ---- */
+const A={search,verify,nin:validateNin,divYes:()=>confirmDiv(true),divNo:()=>confirmDiv(false),review,toPay,pay,
+ backSearch:()=>go(1),backDetails:()=>go(2),backSummary:()=>go(3),print:()=>window.print(),
+ again:()=>{$('q').value='';hint();reset();go(1)}};
+document.body.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&A[t.dataset.a])A[t.dataset.a]()});
+document.querySelectorAll('[data-chk]').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('on');
+ $('subBtn').disabled=document.querySelectorAll('[data-chk].on').length<2||!(R.units>0)}));
+$('types').querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+ $('types').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');setType(o.dataset.v)}));
+$('q').addEventListener('input',e=>{let v=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(/[A-Z]/.test(v)&&/^\d/.test(v))v=v.replace(/^\d+/,'');e.target.value=v;hint();clr('qMsg')});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
+['bvn','dA','nin'].forEach(i=>$(i).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')}));
+$('dA').addEventListener('input',resolveDiv);$('dB').addEventListener('change',resolveDiv);
+$('nin').addEventListener('input',()=>{if(R.ninOk){R.ninOk=false;$('nin').removeAttribute('readonly');show('ninDet',false);clr('ninMsg')}});
+$('units').addEventListener('input',recalc);
+['rcNum','rcDate','tin'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
+const today=new Date().toISOString().slice(0,10);$('dob').max=today;$('rcDate').max=today;
+CFG.banks.forEach(([n,c])=>$('dB').add(new Option(n,c)));
+$('multN').textContent=CFG.mult;
+/* ===== PUBLIC OFFER ===== */
+const PO={price:7.8,min:10,max:2000000,mult:10,addr:'12 Ahmadu Bello Way, Kaduna, Nigeria',
+ brokers:['Stanbic IBTC Stockbrokers','Meristem Stockbrokers','CardinalStone Securities','Chapel Hill Denham','FSDH Securities','ARM Securities','Cordros Securities','Vetiva Securities','Afrinvest Securities','Investment One Stockbrokers']};
+const pBlank=()=>({type:'',bvnOk:false,bvnD:null,dob:'',ninOk:false,ninD:null,nin:'',cscs:'no',divOk:false,bank:'',units:0,total:0,ref:'',payment:null,rows:[]});
+let P=pBlank(),pStep=1;
+const pUErr=v=>{const q=Number(v);if(!q)return'Enter number of units';if(q<PO.min)return`Minimum is ${PO.min} units`;if(q>PO.max)return`Maximum is ${PO.max.toLocaleString()} units`;if(q%PO.mult)return`Units must be in multiples of ${PO.mult}`;return''};
+const pHide=['pBvnW','pNinW','pNinDet','pRcW','pDetS','pCapS','pShS','pDivS'];
 
-        // Rights
-        UI.fillBankCodes(DOM.rDivBankCode);
-        DOM.rSearchReg.addEventListener('input', (e)=>{ e.target.value = e.target.value.replace(/\D/g,''); });
-        DOM.rBvn.addEventListener('input', (e)=>{ e.target.value = e.target.value.replace(/\D/g,''); });
-        DOM.rDob.max = new Date().toISOString().slice(0,10);
-        DOM.rDivAcc.addEventListener('input', (e)=>{ e.target.value = e.target.value.replace(/\D/g,''); });
-        DOM.rUnits.addEventListener('input', ()=>Rights.recalcUnits());
-      }
-    };
+function pGo(n){pStep=n;[1,2,3,4].forEach(i=>show('p'+i,i===n));window.scrollTo(0,0);
+ $('pStepper').innerHTML=['Application','Summary','Payment'].map((l,i)=>{const k=i+1,c=k===n?'on':k<n?'done':'';return`<div class="st ${c}"><b>${k<n?'✓':k}</b><span>${l}</span></div>`}).join('<div class="ln"></div>');
+ show('pStepper',n<4)}
 
-    function boot(){
-      try { Events.init(); PublicOffer.goToStep(1); Router.init(); }
-      catch(err){ console.error('Boot error:', err); }
-    }
-    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  })();
-  </script>
+function pReset(){P=pBlank();
+ $('pTypes').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+ hideAll(['pVerS',...pHide,'pCsBox','pDOk']);
+ ['pBvn','pDob','pNin','pRc','pRcD','pTin','pPh','pEm','pQty','pDA','pBrk','pDB'].forEach(i=>{$(i).value='';$(i).classList.remove('bad')});
+ $('pNin').removeAttribute('readonly');$('pDob').classList.remove('is-hidden');$('pVRow').style.gridTemplateColumns='';
+ $('pCs').querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.dataset.v==='no'));
+ ['pVMsg','pNinMsg','pDM'].forEach(clr);
+ ['pNinE','pPhE','pEmE','pQtyE','pBrkE','pDAE','pDBE'].forEach(i=>$(i).textContent='');
+ pCalc()}
+
+function pSetType(v){const corp=v==='CORP';
+ P.type=v;P.bvnOk=false;P.ninOk=false;P.ninD=null;
+ show('pVerS');hideAll(pHide);
+ ['pBvn','pDob','pNin'].forEach(i=>$(i).value='');$('pNin').removeAttribute('readonly');$('pNinE').textContent='';clr('pVMsg');clr('pNinMsg');
+ $('pDob').classList.toggle('is-hidden',corp);$('pVRow').style.gridTemplateColumns=corp?'1fr auto':'';
+ $('pVT').textContent=corp?'Verify with BVN':'Verify with BVN & Date of Birth';
+ $('pBvn').placeholder=v==='MINOR'?'11-digit BVN (Minor)':corp?'11-digit BVN (Corporate)':'11-digit BVN';
+ $('pNameL').textContent=corp?'Company Name':v==='MINOR'?'Guardian Full Name':'Full Name';
+ show('pDobW',!corp)}
+
+async function pVerify(){
+ const bvn=$('pBvn').value.replace(/\D/g,''),dob=$('pDob').value,t=P.type;
+ if(!t){msg('pVMsg','error','Select an applicant type first.');return}
+ if(bvn.length!==11){msg('pVMsg','error','Enter a valid 11-digit BVN.');return}
+ if(t!=='CORP'&&!dob){msg('pVMsg','error','Enter date of birth.');return}
+ msg('pVMsg','info','Verifying…');
+ try{const r=await API.bvn(bvn,dob,t);Object.assign(P,{bvnOk:true,bvnD:r,dob});
+  $('pBvnV').value=r.bvn;$('pBvnF').value=r.first;$('pBvnL').value=r.last;
+  $('pName').value=r.name;$('pDobV').value=t==='CORP'?'':fd(dob);$('pAd').value=PO.addr;
+  hideAll(['pNinDet']);['pBvnW','pDetS','pCapS','pShS','pDivS'].forEach(i=>show(i));
+  show('pNinW',t==='MINOR');show('pRcW',t==='CORP');
+  msg('pVMsg','ok','✓ Verified successfully. Details loaded below.')}
+ catch(e){msg('pVMsg','error','Verification failed. Please try again.')}}
+
+async function pNin(){
+ const n=$('pNin').value.replace(/\D/g,'');$('pNin').value=n;
+ if(!CFG.nin.test(n)){err('pNin','pNinE','Enter a valid 11-digit NIN');P.ninOk=false;show('pNinDet',false);return}
+ err('pNin','pNinE','');msg('pNinMsg','info','Validating NIN…');
+ try{const r=await API.nin(n);Object.assign(P,{ninOk:true,nin:n,ninD:r});
+  $('pnF').value=r.first;$('pnM').value=r.middle;$('pnL').value=r.last;$('pnD').value=r.dob;
+  show('pNinDet');$('pNin').setAttribute('readonly','readonly');msg('pNinMsg','ok','✓ NIN validated successfully.')}
+ catch(e){P.ninOk=false;show('pNinDet',false);msg('pNinMsg','error','NIN validation failed.')}}
+
+function pCalc(){const q=Number($('pQty').value)||0,sub=q*PO.price,fee=0;
+ $('pSub').textContent=N(sub);$('pFee').textContent=N(fee);$('pTot').textContent=N(sub+fee);return{q,sub,fee,total:sub+fee}}
+
+async function pResolve(){P.divOk=false;show('pDOk',false);
+ const a=$('pDA').value.replace(/\D/g,''),b=$('pDB').value;
+ if(a.length!==10||!b){clr('pDM');return}
+ msg('pDM','info','Resolving account…');
+ try{const d=await API.account();$('pDN').textContent=d.name;clr('pDM');show('pDOk')}catch(e){msg('pDM','error','Could not resolve account.')}}
+function pConfirmDiv(ok){
+ if(ok){P.divOk=true;msg('pDM','ok','✓ Account confirmed. Dividends will be paid here.');show('pDOk',false)}
+ else{$('pDA').value='';$('pDB').value='';P.divOk=false;show('pDOk',false);clr('pDM')}}
+
+const pFail=(m,el)=>{toast(m);if(el){el.focus();el.scrollIntoView({block:'center',behavior:'smooth'})}return false};
+function pReview(){const t=P.type;
+ if(!t)return pFail('Select applicant type');
+ if(!P.bvnOk)return pFail('Verify your identity first');
+ const ph=$('pPh').value.trim().replace(/\s/g,''),em=$('pEm').value.trim();
+ if(!CFG.phone.test(ph)){err('pPh','pPhE','Enter a valid Nigerian phone number');return pFail('Enter a valid phone number',$('pPh'))}err('pPh','pPhE','');
+ if(!CFG.email.test(em)){err('pEm','pEmE','Enter a valid email address');return pFail('Enter a valid email',$('pEm'))}err('pEm','pEmE','');
+ if(t==='MINOR'){
+  if(!CFG.nin.test($('pNin').value.replace(/\D/g,''))){err('pNin','pNinE','Enter a valid 11-digit NIN');return pFail('Enter a valid 11-digit NIN',$('pNin'))}
+  if(!P.ninOk)return pFail('Validate your NIN first',$('pNin'))}
+ if(t==='CORP'){
+  if(!$('pRc').value.trim())return pFail('Enter your RC Number',$('pRc'));
+  if(!$('pRcD').value)return pFail('Enter your RC Date',$('pRcD'));
+  if(!$('pTin').value.trim())return pFail('Enter your TIN Number',$('pTin'))}
+ if(P.cscs==='yes'&&!$('pBrk').value){err('pBrk','pBrkE','Select a stockbroker');return pFail('Select a stockbroker',$('pBrk'))}err('pBrk','pBrkE','');
+ const ue=pUErr($('pQty').value);if(ue){err('pQty','pQtyE',ue);return pFail(ue,$('pQty'))}
+ if(!P.divOk)return pFail('Verify and confirm your dividend account',$('pDA'));
+ const c=pCalc(),bank=$('pDB').selectedOptions[0].text,n=P.ninD||{};
+ Object.assign(P,{ref:'JZIPO'+Date.now().toString().slice(-9),units:c.q,total:c.total,bank,broker:P.cscs==='yes'?$('pBrk').value:'—',
+  phone:ph,email:em,rc:$('pRc').value.trim(),rcD:$('pRcD').value,tin:$('pTin').value.trim(),acc:$('pDA').value,bankCode:$('pDB').value});
+ const rows=[['Applicant Type',typeLbl(t)],['Full Name',$('pName').value],['Phone',ph],['Email',em]];
+ if(t!=='CORP')rows.push(['Date of Birth',$('pDobV').value]);
+ rows.push(['Address',$('pAd').value],['BVN',$('pBvnV').value],['BVN First Name',$('pBvnF').value],['BVN Last Name',$('pBvnL').value]);
+ if(t==='MINOR')rows.push(['NIN',P.nin],['NIN First Name',n.first],['NIN Middle Name',n.middle],['NIN Last Name',n.last],['NIN Date of Birth',n.dob]);
+ if(t==='CORP')rows.push(['RC Number',P.rc],['RC Date',fd(P.rcD)],['TIN Number',P.tin]);
+ rows.push(['Has CSCS Number',P.cscs==='yes'?'Yes':'No'],['Stockbroker',P.broker],['Dividend Account',P.acc+' • '+bank],['Dividend Account Name',$('pDN').textContent],
+  ['Units Applied',c.q.toLocaleString()],['Unit Price',N(PO.price)],['Subtotal',N(c.sub)],['Fees & Charges',N(c.fee)]);
+ P.rows=rows;
+ $('pRv').innerHTML=rows.map(([k,v])=>`<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join('')+`<tr class="tot"><td>Total Payable</td><td>${N(c.total)}</td></tr>`;
+ document.querySelectorAll('[data-pchk]').forEach(x=>x.classList.remove('on'));$('pSubBtn').disabled=true;pGo(2)}
+
+function pToPay(){if($('pSubBtn').disabled)return;
+ $('poAmt').textContent=N(P.total);$('pUn').textContent=`${P.units.toLocaleString()} units • Ref ${P.ref}`;pGo(3)}
+function pPay(){
+ if(typeof PaystackPop==='undefined'){if(confirm('DEMO MODE: Paystack not loaded.\nSimulate a successful payment?'))pPaid('DEMO'+Date.now());return}
+ PaystackPop.setup({key:CFG.key,email:P.email,amount:Math.round(P.total*100),currency:'NGN',ref:P.ref,
+  metadata:{custom_fields:[{display_name:'Applicant',variable_name:'applicant',value:$('pName').value},{display_name:'Units',variable_name:'units',value:P.units}]},
+  callback:r=>pPaid(r.reference),onClose:()=>toast('Payment window closed')}).openIframe()}
+function pPaid(tx){P.payment={tx,date:new Date().toLocaleString('en-GB')};pReceipt();pGo(4)}
+
+function pReceipt(){
+ const g=k=>(P.rows.find(r=>r[0]===k)||[,'—'])[1],t=P.type,p=P.payment;
+ const row=(l,v)=>`<div class="rr"><span>${E(l)}</span><b>${E(v)}</b></div>`;
+ const extra=t==='MINOR'?['NIN','NIN First Name','NIN Middle Name','NIN Last Name','NIN Date of Birth'].map(k=>row(k,g(k))).join(''):t==='CORP'?['RC Number','RC Date','TIN Number'].map(k=>row(k,g(k))).join(''):'';
+ $('pRcp').innerHTML=`
+ <div class="rc-top"><span class="brand"><img src="images/jaiz.png" alt="" onerror="this.style.display='none'">Jaiz Bank Plc</span><div><b>PAYMENT RECEIPT</b><small>Jaiz Bank Plc Public Offer</small><small>Ref: ${E(P.ref)}</small></div></div>
+ <div class="rc-band"><div><small>Total Paid</small><b>${N(P.total)}</b></div><span class="badge">✓ Payment Received</span></div>
+ <div class="rc-grid">
+  <h4>Application</h4>${row('Applicant Type',g('Applicant Type'))}${row('Applicant',g('Full Name'))}${row('Email',g('Email'))}${row('Phone',g('Phone'))}${t!=='CORP'?row('Date of Birth',g('Date of Birth')):''}${row('Payment Date',p.date)}
+  <h4>BVN Details</h4>${row('BVN',g('BVN'))}${row('BVN First Name',g('BVN First Name'))}${row('BVN Last Name',g('BVN Last Name'))}${extra}
+  <h4>Share Details</h4>${row('Units Applied',g('Units Applied'))}${row('Unit Price',N(PO.price))}${row('Subtotal',g('Subtotal'))}${row('Fees & Charges',g('Fees & Charges'))}
+  <h4>Dividend Account</h4>${row('Account / Bank',g('Dividend Account'))}${row('Account Name',g('Dividend Account Name'))}
+  <h4>Capital Market</h4>${row('Has CSCS Number',g('Has CSCS Number'))}${row('Stockbroker',g('Stockbroker'))}${row('Paystack Txn',p.tx)}
+ </div>
+ <div class="rc-note">This receipt confirms payment only. Acceptance and allotment are confirmed separately by the registrar / receiving agent.</div>
+ <div class="rc-foot"><div><b>Jaiz Bank Plc</b> — With you for life<br>ipo@jaizbank.com</div><div style="text-align:right">Thank you for investing with Jaiz Bank Plc<br>Computer-generated receipt</div></div>`}
+
+Object.assign(A,{pVerify,pNin,pReview,pToPay,pPay,pDivYes:()=>pConfirmDiv(true),pDivNo:()=>pConfirmDiv(false),
+ pBack:()=>pGo(1),pBackSum:()=>pGo(2),pAgain:()=>{pReset();pGo(1)},resume:()=>{location.hash='#/apply';toast('Pick up where you left off')}});
+
+document.querySelectorAll('[data-pchk]').forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('on');$('pSubBtn').disabled=document.querySelectorAll('[data-pchk].on').length<2}));
+$('pTypes').querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{$('pTypes').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');pSetType(o.dataset.v)}));
+$('pCs').querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{$('pCs').querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');
+ P.cscs=o.dataset.v;show('pCsBox',P.cscs==='yes');if(P.cscs==='yes'){$('pBrk').value='';$('pBrkE').textContent=''}}));
+['pBvn','pNin','pDA'].forEach(i=>$(i).addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'')}));
+$('pNin').addEventListener('input',()=>{if(P.ninOk){P.ninOk=false;$('pNin').removeAttribute('readonly');show('pNinDet',false);clr('pNinMsg')}});
+$('pDA').addEventListener('input',pResolve);$('pDB').addEventListener('change',pResolve);
+$('pPh').addEventListener('input',()=>{const v=$('pPh').value;err('pPh','pPhE',!v||CFG.phone.test(v.replace(/\s/g,''))?'':'Enter a valid Nigerian phone number')});
+$('pEm').addEventListener('input',()=>{const v=$('pEm').value;err('pEm','pEmE',!v||CFG.email.test(v)?'':'Enter a valid email address')});
+$('pQty').addEventListener('input',()=>{err('pQty','pQtyE',pUErr($('pQty').value));pCalc()});
+['pRc','pRcD','pTin'].forEach(i=>$(i).addEventListener('input',()=>$(i).classList.remove('bad')));
+$('pDob').max=today;$('pRcD').max=today;
+CFG.banks.forEach(([n,c])=>$('pDB').add(new Option(n,c)));PO.brokers.forEach(b=>$('pBrk').add(new Option(b,b)));
+
+/* ===== HOME + ROUTER ===== */
+document.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+document.querySelectorAll('[data-scroll]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+ const go2=()=>{const t=$(a.dataset.scroll);if(t)t.scrollIntoView({behavior:'smooth',block:'center'})};
+ if(location.hash&&location.hash!=='#/'&&location.hash!=='#'){location.hash='#/';setTimeout(go2,80)}else go2()}));
+const ROUTES=['home','apply','rights','terms'];
+function route(){let r=location.hash.replace('#/','')||'home';if(!ROUTES.includes(r))r='home';
+ ROUTES.forEach(x=>show('v-'+x,x===r));
+ show('hero',r==='apply'||r==='rights');
+ $('heroT').innerHTML=r==='apply'?'Public Offer <span>Application</span>':'Rights Issue <span>Subscription</span>';
+ $('heroP').textContent=r==='apply'?'Verify your identity, choose units and pay securely.':'Search your holding, verify, choose units and pay securely.';
+ document.querySelectorAll('.nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===r));
+ if(r==='rights')go(step===5?5:1);
+ if(r==='apply')pGo(pStep===4?4:1);
+ window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+pReset();pGo(1);hint();go(1);route();
+})();
+</script>
 </body>
 </html>
